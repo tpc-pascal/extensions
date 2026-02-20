@@ -1,7 +1,6 @@
 # Changelog
 
-All notable changes to Extensions are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes to Extensions are documented here.
 
 ## [Unreleased]
 
@@ -9,7 +8,9 @@ All notable changes to Extensions are documented here. The format follows
 
 - Add category-specific installation instructions to the `Contents` table.
 - Use the Pascal Automation Agent app for provider commits and PR operations with the app-bot co-author trailer.
+
 - Document the `providers` category in README, CONTRIBUTING, and repository guides.
+
 
 ### Added
 
@@ -20,62 +21,127 @@ All notable changes to Extensions are documented here. The format follows
 - Scaffold the `skills` category before its first entry.
 - Scaffold the `prompts` category before its first entry.
 - Add .gitkeep to catalog/providers/ so the provider category exists before its first entry.
+- Scaffold the `providers` category before its first entry.
 - Add provider row validation, tests, and an Actions workflow for one-provider pull requests.
+
 - Validate provider tiers as Free/Paid, a source-native quota, and one supported reset cycle.
-- Add the initial repository documentation, code of conduct, brand assets, and category layout.
-- Add .gitkeep to catalog/skills/, catalog/plugins/, catalog/prompts/, catalog/mcps/, catalog/mods/ and catalog/commands/ so every category exists before content arrives.
+
+- Scaffold the `plugins` category before its first entry.
+
+- Scaffold the `mcps` category before its first entry.
+
+- Scaffold the `commands` category before its first entry.
+
+- Scaffold the `skills` category before its first entry.
+
+- Scaffold the `prompts` category before its first entry.
+
 - Add `scripts/check.py` and a CI workflow validating categories, skill metadata, links, and scripts.
+
 - Add repository conventions, commit message, and validation guides under `docs/`, including the first-party folder and third-party reference skill layout.
+
 - Add `catalog/prompts/research-open-source-first.md` as a reusable research-first prompt.
+
 - Add the `thesis` skill for academic report PDFs.
+
 - Add the `project-memory` skill for shared workspace organization, including the `input/` and `output/` project layout.
+
 - Add the `de-slopify-designs` skill for intentional UI and UX design.
-- Add the `version-backup` skill for numbered GitHub archives.
+
 - Add the `mcp-profile` command for MCP work groups, `core`, `off`, and `show`.
+
 - Describe `mcp-profile` modes, work-function groups, discovery, classification, applying, and reporting in `catalog/commands/mcp-profile.md`.
+
 - Add the `plugin-profile` command for plugin work groups, `core`, `off`, and `show`.
+
 - Add the `skill-profile` command for skill work groups, `core`, `off`, and `show`.
-- Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
+
 - Add the `headroom` MCP reference.
+
 - Add the `context7` MCP reference.
+
 - Add the `playwright-mcp` MCP reference.
+
 - Add the `serena` MCP reference.
+
 - Add the `firecrawl-mcp-server` MCP reference.
+
 - Add the `drawio-mcp` MCP reference.
+
 - Add the `figma-mcp-go` MCP reference.
+
 - Add the `gmail-mcp-server` MCP reference.
+
 - Add the `canva-developer-agent-kit` MCP reference.
+
 - Add the `telegram-mcp` MCP reference.
+
 - Add the `colab-mcp` MCP reference.
+
 - Add the `hf-mcp-server` MCP reference.
+
 - Add the `modelcontextprotocol` MCP reference.
+
 - Add the `posthog` MCP reference.
+
 - Add the `composio` MCP reference.
-- Add the `n8n` MCP reference.
+
 - Add the `rtk` plugin reference.
+
 - Add the `graphify` plugin reference.
+
 - Add the `ponytail` plugin reference.
+
 - Add the `plannotator` plugin reference.
+
 - Add the `tinyfish` plugin reference.
+
 - Add the `avoid-ai-writing` skill reference.
+
 - Add the `stop-slop` skill reference.
+
 - Add the `humanizer` skill reference.
+
 - Add the `docling` skill reference.
+
 - Add the `impeccable` skill reference.
+
 - Add the `archify` skill reference.
+
 - Add the `chrome-devtools-mcp` MCP reference.
+
 - Add the `github-mcp-server` MCP reference.
+
 - Add the `gemini-webapi-mcp` MCP reference.
+
 - Add the `kaggle-shell-mcp` MCP reference.
+
 - Add the `kaggle-mcp` MCP reference.
+
 - Add the `antigravity-mcp` MCP reference.
+
 - Add the `opencode-dynamic-context-pruning` plugin reference.
+
 - Add the `opencode-quota` plugin reference.
+
 - Add the `opencode-visual-cache` plugin reference.
+
 - Add the `opencode-notifier` plugin reference.
+
 - Add the `opencode-agents-sidebar` plugin reference.
+
 - Add the `opencode-dir-tree-tui` plugin reference.
+
 - Add the `opencode-vim-plugin` plugin reference.
+
 - Add the `opencode-tabs` plugin reference.
+
 - Add the `opencode-skills-tui` plugin reference.
+
 - Add the `opencode-goal-plugin` plugin reference.
+
+- Add the `n8n` MCP reference.
+
+- Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
+
+- Add the `version-backup` skill for numbered GitHub archives.

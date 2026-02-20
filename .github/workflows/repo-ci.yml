@@ -20,4 +20,5 @@ jobs:
       - name: Test repository tooling
         run: >-
           python3 -m unittest
+          tests.providers.test_providers
           tests.repo.test_catalog_counts

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate category layout, skill metadata, relative links, and scripts."""
+"""Validate category layout, provider records, skill metadata, links, and scripts."""
 
 from pathlib import Path
 import re
@@ -8,8 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "catalog"
-CATEGORIES = ("skills", "plugins", "mcps", "mods", "commands", "prompts")
-REQUIRED_CATEGORIES = ("prompts", "skills", "commands", "mcps", "plugins")
+CATEGORIES = ("skills", "plugins", "mcps", "mods", "commands", "prompts", "providers")
+REQUIRED_CATEGORIES = ("prompts", "skills", "commands", "mcps", "plugins", "providers")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 errors = []
 
@@ -63,6 +63,17 @@ def check_skills():
                 errors.append(f"{rel(skill)}: frontmatter missing {key}")
 
 
+def check_providers():
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "providers" / "providers.py"), "check"],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode:
+        detail = result.stderr.strip() or result.stdout.strip()
+        errors.append(f"catalog/providers/: provider validation failed: {detail}")
+
+
 def check_links():
     for md in sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts):
         text = md.read_text(encoding="utf-8")
@@ -112,6 +123,7 @@ def main():
     check_categories()
     check_catalog_counts()
     check_skills()
+    check_providers()
     check_links()
     check_scripts()
     if errors:
