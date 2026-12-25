@@ -25,3 +25,5 @@ All notable changes to Extensions are documented here.
 - Add the `project-memory` skill for shared workspace organization, including the `input/` and `output/` project layout.
 
 - Add the `de-slopify-designs` skill for intentional UI and UX design.
+
+- Add the `version-backup` skill for numbered GitHub archives.
