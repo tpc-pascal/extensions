@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `OrcaRouter` provider reference in `catalog/providers/orcarouter.md`.
+
 - Add the `Novita AI` provider reference in `catalog/providers/novita-ai.md`.
 
 - Add the `MegaNova AI` provider reference in `catalog/providers/meganova-ai.md`.
