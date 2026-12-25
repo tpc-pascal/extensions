@@ -19,7 +19,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 | [`mcps/`](catalog/mcps/) | Model Context Protocol server definitions and integrations | Register the server and its settings in an MCP-compatible client. | 22 |
 | [`commands/`](catalog/commands/) | Reusable agent commands | Copy the command file into the host's commands directory. | 4 |
 | [`prompts/`](catalog/prompts/) | Reusable agent prompts and instructions | Add the prompt to the host's prompt library or workflow. | 1 |
-| [`providers/`](catalog/providers/) | AI model provider references, base URLs, tiers, and key links | Configure the listed base URL in the provider's client and use the linked key source. | 9 |
+| [`providers/`](catalog/providers/) | AI model provider references, base URLs, tiers, and key links | Configure the listed base URL in the provider's client and use the linked key source. | 10 |
 
 ## Validation
 
