@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `BeatAPI` provider reference in `catalog/providers/beatapi.md`.
+
 - Add the `BazaarLink` provider reference in `catalog/providers/bazaarlink.md`.
 
 - Add the `BansosGratis` provider reference in `catalog/providers/bansosgratis.md`.
