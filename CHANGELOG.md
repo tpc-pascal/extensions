@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `UnoRouter` provider reference in `catalog/providers/unorouter.md`.
+
 - Add the `TokenReply` provider reference in `catalog/providers/tokenreply.md`.
 
 - Add the `TokenHarborAI` provider reference in `catalog/providers/tokenharborai.md`.
