@@ -15,12 +15,7 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
-- Scaffold the `plugins` category before its first entry.
-- Scaffold the `mcps` category before its first entry.
-- Scaffold the `commands` category before its first entry.
-- Scaffold the `skills` category before its first entry.
-- Scaffold the `prompts` category before its first entry.
-- Add .gitkeep to catalog/providers/ so the provider category exists before its first entry.
+- Add the `AIqou` provider reference in `catalog/providers/aiqou.md`.
 - Add the `Agnes AI` provider reference in `catalog/providers/agnes-ai.md`.
 - Add the `100MilionSeek` provider reference in `catalog/providers/100milionseek.md`.
 - Scaffold the `providers` category before its first entry.
