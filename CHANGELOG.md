@@ -35,4 +35,6 @@ All notable changes to Extensions are documented here.
 
 - Add the `skill-profile` command for skill work groups, `core`, `off`, and `show`.
 
+- Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
+
 - Add the `version-backup` skill for numbered GitHub archives.
