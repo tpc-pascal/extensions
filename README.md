@@ -14,7 +14,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 
 | Category | Purpose | Installation | Entries |
 | --- | --- | --- | --- |
-| [`skills/`](catalog/skills/) | Reusable workflows and operating guidance | Copy the skill directory into the host's skills directory; follow its `SKILL.md` for setup. | 9 |
+| [`skills/`](catalog/skills/) | Reusable workflows and operating guidance | Copy the skill directory into the host's skills directory; follow its `SKILL.md` for setup. | 10 |
 | [`plugins/`](catalog/plugins/) | Host integrations and plugins | Install through the host's plugin mechanism; follow the bundle README. | 5 |
 | [`mcps/`](catalog/mcps/) | Model Context Protocol server definitions and integrations | Register the server and its settings in an MCP-compatible client. | 16 |
 | [`commands/`](catalog/commands/) | Reusable agent commands | Copy the command file into the host's commands directory. | 4 |

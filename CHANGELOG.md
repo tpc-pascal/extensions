@@ -87,6 +87,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `impeccable` skill reference.
 
+- Add the `archify` skill reference.
+
 - Add the `n8n` MCP reference.
 
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
