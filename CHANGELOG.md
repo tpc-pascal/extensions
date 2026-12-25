@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `AnyRouter` provider reference in `catalog/providers/anyrouter.md`.
+
 - Add the `Alibaba Model Studio` provider reference in `catalog/providers/alibaba-model-studio.md`.
 
 - Add the `AIqou` provider reference in `catalog/providers/aiqou.md`.
