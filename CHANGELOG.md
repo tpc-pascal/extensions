@@ -58,6 +58,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `colab-mcp` MCP reference.
 
+- Add the `hf-mcp-server` MCP reference.
+
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
 
 - Add the `version-backup` skill for numbered GitHub archives.
