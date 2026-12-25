@@ -38,6 +38,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `headroom` MCP reference.
 
+- Add the `context7` MCP reference.
+
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
 
 - Add the `version-backup` skill for numbered GitHub archives.
