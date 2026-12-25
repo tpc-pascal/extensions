@@ -7,6 +7,7 @@ All notable changes to Extensions are documented here.
 ### Changed
 
 - Add category-specific installation instructions to the `Contents` table.
+- Show automatically refreshed entry counts for each category in the README Contents table.
 - Use the Pascal Automation Agent app for provider commits and PR operations with the app-bot co-author trailer.
 
 - Document the `providers` category in README, CONTRIBUTING, and repository guides.
@@ -14,13 +15,13 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
-- Show automatically refreshed entry counts for each category in the README Contents table.
 - Scaffold the `plugins` category before its first entry.
 - Scaffold the `mcps` category before its first entry.
 - Scaffold the `commands` category before its first entry.
 - Scaffold the `skills` category before its first entry.
 - Scaffold the `prompts` category before its first entry.
 - Add .gitkeep to catalog/providers/ so the provider category exists before its first entry.
+- Add the `Agnes AI` provider reference in `catalog/providers/agnes-ai.md`.
 - Add the `100MilionSeek` provider reference in `catalog/providers/100milionseek.md`.
 - Scaffold the `providers` category before its first entry.
 - Add provider row validation, tests, and an Actions workflow for one-provider pull requests.
