@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `TokenReply` provider reference in `catalog/providers/tokenreply.md`.
+
 - Add the `TokenHarborAI` provider reference in `catalog/providers/tokenharborai.md`.
 
 - Add the `Plugsky` provider reference in `catalog/providers/plugsky.md`.
