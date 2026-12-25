@@ -1,10 +1,17 @@
 # Changelog
 
-All notable changes to Extensions are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes to Extensions are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Add category-specific installation instructions to the `Contents` table.
+
 ### Added
 
-- Add the initial repository documentation, code of conduct, brand assets, and category layout.
+- Show automatically refreshed entry counts for each category in the README Contents table.
+
+- Add `scripts/check.py` and a CI workflow validating categories, skill metadata, links, and scripts.
+
+- Add repository conventions, commit message, and validation guides under `docs/`, including the first-party folder and third-party reference skill layout.

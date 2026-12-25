@@ -10,13 +10,21 @@ and new extensions are welcome. Participation is covered by the
 1. Pick the category that matches the extension: `catalog/skills/`,
    `catalog/plugins/`, `catalog/mcps/`, `catalog/mods/`, `catalog/commands/`, or
    `catalog/prompts/`.
+   For `catalog/skills/`: use a folder (`catalog/skills/<name>/SKILL.md` plus
+   references, scripts, or assets) for a first-party skill maintained here, and
+   a single `catalog/skills/<name>.md` reference (title, `## Upstream` official
+   GitHub URL, `## Functionality`, no copied source) for a third-party skill.
 2. Keep the extension usable from any compatible platform. Platform-specific
    launchers, aliases, permission files, and client glue stay outside this
    repository.
 3. Give each extension its own focused commit with a Conventional Commit
    subject and a body containing `Work done`, `Effect`, `Benefits`, and
    `Files changed` listing every changed path.
-4. Remove the category's `.gitkeep` when the first entry is added.
+4. Scaffold an uncreated category immediately before its first entry. Add
+   `.gitkeep` and register it in `REQUIRED_CATEGORIES` in `scripts/check.py`.
+   In the same commit, add its row to the `README.md` Contents table with its
+   purpose and category-specific installation instructions in the
+   `Installation` column. Remove the marker when the first entry is added.
 5. Confirm the extension's own `README.md` or `SKILL.md` describes reproducible
    prerequisites and installation steps.
 

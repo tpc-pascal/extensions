@@ -12,14 +12,8 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 
 ## Contents
 
-| Category | Purpose |
-| --- | --- |
-| [`skills/`](catalog/skills/) | Reusable workflows and operating guidance |
-| [`plugins/`](catalog/plugins/) | Host integrations and plugins |
-| [`mcps/`](catalog/mcps/) | Model Context Protocol server definitions and integrations |
-| [`mods/`](catalog/mods/) | Optional modifications and customizations |
-| [`commands/`](catalog/commands/) | Reusable agent commands |
-| [`prompts/`](catalog/prompts/) | Reusable agent prompts and instructions |
+| Category | Purpose | Installation | Entries |
+| --- | --- | --- | --- |
 
 ## Validation
 
@@ -29,16 +23,16 @@ Run the repository check with Python 3:
 python3 scripts/check.py
 ```
 
-It validates the category layout, `SKILL.md` frontmatter, relative Markdown
-links, and the syntax of shipped Python and shell scripts. CI runs the same
-check on every push and pull request. Each extension may also document its own
-prerequisites and checks; confirm those run in a throwaway directory.
+See [docs/VALIDATION.md](docs/VALIDATION.md) for what the check covers and
+additional validation guidance.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, validation steps, and
 selected repository profiles. Participation is covered by the
 [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Security
 
