@@ -23,3 +23,5 @@ All notable changes to Extensions are documented here.
 - Add the `thesis` skill for academic report PDFs.
 
 - Add the `project-memory` skill for shared workspace organization, including the `input/` and `output/` project layout.
+
+- Add the `de-slopify-designs` skill for intentional UI and UX design.

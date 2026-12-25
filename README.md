@@ -14,7 +14,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 
 | Category | Purpose | Installation | Entries |
 | --- | --- | --- | --- |
-| [`skills/`](catalog/skills/) | Reusable workflows and operating guidance | Copy the skill directory into the host's skills directory; follow its `SKILL.md` for setup. | 2 |
+| [`skills/`](catalog/skills/) | Reusable workflows and operating guidance | Copy the skill directory into the host's skills directory; follow its `SKILL.md` for setup. | 3 |
 | [`prompts/`](catalog/prompts/) | Reusable agent prompts and instructions | Add the prompt to the host's prompt library or workflow. | 1 |
 
 ## Validation
