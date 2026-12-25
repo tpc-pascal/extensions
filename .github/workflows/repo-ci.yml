@@ -1,0 +1,23 @@
+name: "repo: CI"
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository
+        run: python3 scripts/repo/check.py
+      - name: Test repository tooling
+        run: >-
+          python3 -m unittest
+          tests.repo.test_catalog_counts
