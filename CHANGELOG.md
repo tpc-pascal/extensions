@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `CentAI` provider reference in `catalog/providers/centai.md`.
+
 - Add the `BlazeAPI` provider reference in `catalog/providers/blazeapi.md`.
 
 - Add the `BeatAPI` provider reference in `catalog/providers/beatapi.md`.
