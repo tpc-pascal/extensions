@@ -21,6 +21,7 @@ All notable changes to Extensions are documented here.
 - Scaffold the `skills` category before its first entry.
 - Scaffold the `prompts` category before its first entry.
 - Add .gitkeep to catalog/providers/ so the provider category exists before its first entry.
+- Add the `100MilionSeek` provider reference in `catalog/providers/100milionseek.md`.
 - Scaffold the `providers` category before its first entry.
 - Add provider row validation, tests, and an Actions workflow for one-provider pull requests.
 
