@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `FreeModel` provider reference in `catalog/providers/freemodel.md`.
+
 - Add the `Free AI` provider reference in `catalog/providers/free-ai.md`.
 
 - Add the `Experiential Labs` provider reference in `catalog/providers/experiential-labs.md`.
