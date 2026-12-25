@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `Plugsky` provider reference in `catalog/providers/plugsky.md`.
+
 - Add the `PacketAI` provider reference in `catalog/providers/packetai.md`.
 
 - Add the `OrcaRouter` provider reference in `catalog/providers/orcarouter.md`.
