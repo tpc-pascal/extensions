@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `B.AI` provider reference in `catalog/providers/b-ai.md`.
+
 - Add the `APINex` provider reference in `catalog/providers/apinex.md`.
 
 - Add the `Apify` provider reference in `catalog/providers/apify.md`.
