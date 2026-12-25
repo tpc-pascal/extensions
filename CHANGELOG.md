@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `Alibaba Model Studio` provider reference in `catalog/providers/alibaba-model-studio.md`.
+
 - Add the `AIqou` provider reference in `catalog/providers/aiqou.md`.
 - Add the `Agnes AI` provider reference in `catalog/providers/agnes-ai.md`.
 - Add the `100MilionSeek` provider reference in `catalog/providers/100milionseek.md`.
