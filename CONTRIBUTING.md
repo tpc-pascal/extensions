@@ -8,8 +8,8 @@ and new extensions are welcome. Participation is covered by the
 ## Adding an extension
 
 1. Pick the category that matches the extension: `catalog/skills/`,
-   `catalog/plugins/`, `catalog/mcps/`, `catalog/mods/`, `catalog/commands/`, or
-   `catalog/prompts/`.
+   `catalog/plugins/`, `catalog/mcps/`, `catalog/mods/`, `catalog/commands/`,
+   `catalog/prompts/`, or `catalog/providers/`.
    For `catalog/skills/`: use a folder (`catalog/skills/<name>/SKILL.md` plus
    references, scripts, or assets) for a first-party skill maintained here, and
    a single `catalog/skills/<name>.md` reference (title, `## Upstream` official
@@ -45,6 +45,16 @@ and new extensions are welcome. Participation is covered by the
 This repository does not publish versioned releases or tags yet. Notable
 changes are recorded under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) using
 the format from [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Provider submissions
+
+The `add-provider` workflow uses the `pascal-automation-agent` GitHub App.
+Configure the repository variable `PASCAL_AUTOMATION_APP_ID` and secret
+`PASCAL_AUTOMATION_PRIVATE_KEY`, and install the app on this repository with
+Contents and Pull requests write permissions. The workflow verifies the
+token action's app slug before making changes and uses the app bot as commit
+author and `Co-authored-by` trailer for provider commits. Do not replace it
+with `GITHUB_TOKEN` or add Copilot or GitHub Actions co-author trailers.
 
 ## Repository profiles and exceptions
 

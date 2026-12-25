@@ -11,9 +11,10 @@
 - Scaffold categories lazily: each category gets a dedicated scaffold commit
   immediately before its first entry, adds `.gitkeep`, and registers in
   `REQUIRED_CATEGORIES`; the first entry removes the marker.
-  The same commit adds its `README.md` Contents row with its purpose,
-  category-specific installation instructions, and refreshed entry count.
-  `catalog/mods/`, `catalog/commands/`, `catalog/prompts/`.
+  The same commit adds its `README.md` Contents row with its purpose and
+  category-specific installation instructions and refreshed entry count.
+  `catalog/mods/`, `catalog/commands/`, `catalog/prompts/`, and
+  `catalog/providers/`.
 - Classification: one entry per bundle under its primary integration; a
   plugin that also ships an MCP server stays in `catalog/plugins/`, and
   standalone MCP references live in `catalog/mcps/` by upstream repository
@@ -23,21 +24,24 @@
 - `catalog/skills/<name>.md` is a third-party reference only: a title,
   `## Upstream` with the official GitHub URL, and `## Functionality`. Never
   copy the upstream source.
+- `catalog/providers/<slug>.md` is a provider record: an H1 with the backticked
+  provider name and one four-column table row for `Provider`, `Base URL`,
+  `Tier`, and `Get key`; the filename is the provider slug.
 
 ## Naming
 
-- Wrap the name of every bundle (skill, MCP, plugin, mod, command, prompt) in
-  backticks, in the commit subject, the commit body, the changelog, the docs,
-  and the H1 of its reference file.
+- Wrap the name of every bundle (skill, MCP, plugin, mod, command, prompt) and
+  provider in backticks, in the commit subject, the commit body, the changelog,
+  the docs, and the H1 of its reference or provider file.
 - Use the name this repository gives the bundle: the folder or file stem for
   first-party entries, the upstream repository slug for third-party ones.
 - Keep one name per bundle everywhere.
 
-## Reference file
+## Extension reference file
 
-Every `<name>.md` reference has exactly: `` # `name` ``, `## Upstream` with one
-official GitHub URL, and `## Functionality` in one or two sentences. No
-configuration, credentials, or local state.
+Every extension `<name>.md` reference has exactly: `` # `name` ``,
+`## Upstream` with one official GitHub URL, and `## Functionality` in one or
+two sentences. No configuration, credentials, or local state.
 
 ## Changelog and commits
 
