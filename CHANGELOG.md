@@ -11,6 +11,7 @@ All notable changes to Extensions are documented here.
 ### Added
 
 - Show automatically refreshed entry counts for each category in the README Contents table.
+- Scaffold the `skills` category before its first entry.
 - Scaffold the `prompts` category before its first entry.
 
 - Add `scripts/check.py` and a CI workflow validating categories, skill metadata, links, and scripts.
