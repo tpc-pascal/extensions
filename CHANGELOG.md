@@ -52,6 +52,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `gmail-mcp-server` MCP reference.
 
+- Add the `canva-developer-agent-kit` MCP reference.
+
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
 
 - Add the `version-backup` skill for numbered GitHub archives.
