@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `KiwiLLM` provider reference in `catalog/providers/kiwillm.md`.
+
 - Add the `Kenari` provider reference in `catalog/providers/kenari.md`.
 
 - Add the `JoinGonkaAI` provider reference in `catalog/providers/joingonkaai.md`.
