@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `Zhipu AI` provider reference in `catalog/providers/zhipu-ai.md`.
+
 - Add the `xKiro` provider reference in `catalog/providers/xkiro.md`.
 
 - Add the `XingChiaPi` provider reference in `catalog/providers/xingchiapi.md`.
