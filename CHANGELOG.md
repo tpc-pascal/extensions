@@ -62,6 +62,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `modelcontextprotocol` MCP reference.
 
+- Add the `posthog` MCP reference.
+
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
 
 - Add the `version-backup` skill for numbered GitHub archives.
