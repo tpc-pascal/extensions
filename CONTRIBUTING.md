@@ -25,7 +25,7 @@ and new extensions are welcome. Participation is covered by the
    subject and a body containing `Work done`, `Effect`, `Benefits`, and
    `Files changed` listing every changed path.
 4. Scaffold an uncreated category immediately before its first entry. Add
-   `.gitkeep` and register it in `REQUIRED_CATEGORIES` in `scripts/check.py`.
+   `.gitkeep` and register it in `REQUIRED_CATEGORIES` in `scripts/repo/check.py`.
    In the same commit, add its row to the `README.md` Contents table with its
    purpose and category-specific installation instructions in the
    `Installation` column. Remove the marker when the first entry is added.
@@ -34,7 +34,7 @@ and new extensions are welcome. Participation is covered by the
 
 ## Validation
 
-- Run the repository check before publishing: `python3 scripts/check.py`. It
+- Run the repository check before publishing: `python3 scripts/repo/check.py`. It
   validates the category layout, required notebook files, `SKILL.md`
   frontmatter, relative Markdown links, and the syntax of shipped Python and
   shell scripts. CI runs the same check and focused tests on every push and
@@ -71,4 +71,4 @@ artifact yet, so changes are validated per extension and documented in the
 changelog under `Unreleased`. Safeguards: each extension stays platform-neutral
 and self-contained, secrets and local state are excluded by `.gitignore` and
 review, platform-specific sync scripts remain outside this repository, and CI
-runs `scripts/check.py` on every push and pull request.
+runs `scripts/repo/check.py` on every push and pull request.

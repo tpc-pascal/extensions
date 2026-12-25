@@ -31,6 +31,26 @@ class NotebookPageTests(unittest.TestCase):
         self.assertNotIn("CUSTOM_API_KEY", save_function)
         self.assertIn("Never saved.", self.html)
 
+    def test_textboxes_are_cleared_on_load_and_pageshow(self):
+        self.assertNotIn("placeholder=", self.html)
+        self.assertNotIn('value="qwen4-35b-a3b"', self.html)
+        self.assertNotIn('value="Balanced"', self.html)
+        self.assertNotIn("slugInput.value = DEFAULT_KERNEL_SLUG;", self.script)
+        clear_start = self.script.index("function clearTextboxes() {")
+        clear_end = self.script.index("\nfunction runtimeSettings()", clear_start)
+        clear_function = self.script[clear_start:clear_end]
+        for input_id in (
+            "tokenInput",
+            "kaggleUsernameInput",
+            "slugInput",
+            "customFamilyInput",
+            "customModelInput",
+            "portInput",
+            "dataDirInput",
+        ):
+            self.assertIn(f"{input_id}.value = \"\";", clear_function)
+        self.assertIn('window.addEventListener("pageshow", clearTextboxes);', self.script)
+
     def test_notebook_configuration_is_loaded_from_the_notebook_worker(self):
         config = PAGE.parent / "worker" / "worker-config.js"
         self.assertIn('<script src="./worker/worker-config.js"></script>', self.html)
@@ -62,7 +82,6 @@ class NotebookPageTests(unittest.TestCase):
         self.assertIn('id="port"', step_markup(4))
         self.assertIn("Leave blank to use port 8090.", step_markup(4))
         self.assertIn('id="data-dir"', step_markup(4))
-        self.assertIn("Use notebook default", step_markup(4))
         self.assertIn('id="token"', step_markup(5))
         self.assertIn('id="check-status-btn"', step_markup(5))
         self.assertIn('id="push-btn"', step_markup(5))
@@ -307,7 +326,7 @@ async function request(path, method = "GET", headers = {}, body) {
 
     def test_successful_push_clears_the_pasted_token(self):
         failed_response = self.script.index("if (!pushRes.ok)")
-        clear_token = self.script.index('tokenInput.value = "";')
+        clear_token = self.script.index('tokenInput.value = "";', failed_response)
         self.assertGreater(clear_token, failed_response)
         self.assertIn("credentials = null;", self.script[clear_token:])
 

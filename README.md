@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/tpc-pascal/extensions/stargazers"><img src="https://img.shields.io/github/stars/tpc-pascal/extensions?label=Stars" alt="Stars"></a>
-  <a href="https://github.com/tpc-pascal/extensions/actions/workflows/ci.yml"><img src="https://github.com/tpc-pascal/extensions/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/tpc-pascal/extensions/actions/workflows/repo-ci.yml"><img src="https://github.com/tpc-pascal/extensions/actions/workflows/repo-ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
@@ -20,14 +20,58 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 | [`commands/`](catalog/commands/) | Reusable agent commands | Copy the command file into the host's commands directory. | 4 |
 | [`prompts/`](catalog/prompts/) | Reusable agent prompts and instructions | Add the prompt to the host's prompt library or workflow. | 1 |
 | [`providers/`](catalog/providers/) | AI model provider references, base URLs, tiers, and key links | Configure the listed base URL in the provider's client and use the linked key source. | 39 |
-| [`notebooks/`](catalog/notebooks/) | AI notebooks with custom launch pages | Open the notebook's page and follow its README to launch it in a runtime. | 0 |
+| [`notebooks/`](catalog/notebooks/) | AI notebooks with custom launch pages | Open the notebook's page and follow its README to launch it in a runtime. | 1 |
+
+## File tree
+
+```text
+extensions/
+├── .github/
+│   └── workflows/
+│       ├── notebooks-deploy-pages.yml
+│       ├── notebooks-deploy-worker.yml
+│       ├── providers-add-provider.yml
+│       └── repo-ci.yml
+├── assets/
+│   ├── logo.svg
+│   ├── social-preview.png
+│   └── social-preview.svg
+├── catalog/
+│   ├── commands/
+│   ├── mcps/
+│   ├── notebooks/
+│   ├── plugins/
+│   ├── prompts/
+│   ├── providers/
+│   └── skills/
+├── docs/
+│   ├── templates/
+│   ├── COMMIT.md
+│   ├── CONVENTIONS.md
+│   └── VALIDATION.md
+├── scripts/
+│   ├── notebooks/
+│   ├── providers/
+│   └── repo/
+├── tests/
+│   ├── notebooks/
+│   ├── providers/
+│   └── repo/
+├── .gitignore
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+└── SECURITY.md
+```
 
 ## Validation
 
 Run the repository check with Python 3:
 
 ```bash
-python3 scripts/check.py
+python3 scripts/repo/check.py
 ```
 
 See [docs/VALIDATION.md](docs/VALIDATION.md) for what the check covers and

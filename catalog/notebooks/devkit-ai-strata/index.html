@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https:; form-action 'none'; base-uri 'none'">
+<title>tpc-pascal/extensions · Strata on Kaggle</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #05052B;
+  --panel: #0E0E4A;
+  --panel-2: #1A1A5C;
+  --line: #1A1A5C;
+  --line-strong: #4A4A92;
+  --text: #F5F5F5;
+  --muted: #F5F5F5;
+  --faint: #F5F5F5;
+  --accent: #7878FF;
+  --accent-hover: #A3A3FF;
+  --accent-ink: #020214;
+  --danger: #F5F5F5;
+  --ok-bg: #0E0E4A;
+  --focus: #A3A3FF;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--text); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+::selection { background: #0000F2; color: #FFFFFF; }
+input { caret-color: var(--accent); }
+
+.page-header {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-title { color: var(--text); text-decoration: none; }
+.brand-title:hover { color: var(--accent-hover); }
+.brand-logo { display: flex; align-items: center; flex: none; }
+.mark { width: 44px; height: 44px; flex: none; }
+.brand-title h1 { margin: 0; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; }
+
+.shell {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  flex: 1;
+}
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.step {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color .2s ease;
+}
+.step.open { border-color: var(--line-strong); }
+.step.locked { background: rgba(14, 14, 74, .55); }
+.step.locked .step-title { color: var(--faint); }
+.step.locked .step-num { opacity: .55; }
+
+.step-toggle {
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: .98rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.step.open .step-toggle { border-bottom: 1px solid var(--line); }
+.step-toggle:hover:not(:disabled) { background: var(--panel-2); }
+.step-toggle:disabled { cursor: default; }
+.step-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--muted);
+  font: 600 .78rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.step.open .step-num { background: #0000F2; border-color: #0000F2; color: #FFFFFF; }
+.step.done .step-num { background: var(--ok-bg); border-color: var(--accent); color: var(--text); }
+.step-title { min-width: 0; overflow-wrap: anywhere; }
+.step-title code { color: var(--text); font-size: .9em; }
+
+.step-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .22s ease;
+}
+.step.open .step-panel { grid-template-rows: 1fr; }
+.step-body { overflow: hidden; min-height: 0; }
+.step-inner { padding: 16px 18px 18px; font-size: .9rem; }
+.step-inner p { margin: 0 0 10px; }
+.step-inner p:last-child { margin-bottom: 0; }
+.note { color: var(--muted); font-size: .82rem; margin: 0 0 12px; }
+.step-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+
+.field { margin-top: 14px; }
+.step-inner .field:first-child { margin-top: 0; }
+label { display: block; margin: 0 0 6px; color: var(--text); font-size: .82rem; font-weight: 600; }
+input, select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+}
+input::placeholder { color: var(--faint); opacity: 1; }
+input:hover, select:hover { border-color: #7878FF; }
+input:focus, select:focus { border-color: var(--accent); }
+input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.checkbox-field { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
+.checkbox-field input { flex: none; margin-top: 2px; }
+.runtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.runtime-grid .full-width { grid-column: 1 / -1; }
+.field-hint { margin: 5px 0 0; color: var(--muted); font-size: .78rem; }
+
+.primary, .secondary {
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.primary { border: 1px solid #0000F2; background: #0000F2; color: #FFFFFF; }
+.primary:hover { background: #05052B; border-color: var(--accent-hover); }
+.primary:active { background: #0000F2; }
+.primary:disabled { opacity: .55; cursor: wait; }
+.secondary { border: 1px solid var(--line-strong); background: transparent; color: var(--text); }
+.secondary:hover { background: var(--panel-2); border-color: var(--accent); color: var(--text); }
+
+.status { min-height: 1.45em; margin: 12px 0 0; color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+.status.error { color: var(--danger); }
+.status.ok { color: var(--text); }
+.status.busy { color: var(--muted); }
+
+.next { margin: 0 0 12px; }
+.launch-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: .86rem;
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.launch-link:hover { background: rgba(120, 120, 255, .10); color: var(--text); }
+
+.endpoints { margin: 0; border-top: 1px solid var(--line); }
+.endpoints div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.endpoints dt { color: var(--faint); font-size: .78rem; font-weight: 600; }
+.endpoints dd { margin: 0; }
+.endpoints code { color: var(--text); overflow-wrap: anywhere; }
+
+.step-inner details { margin-top: 14px; font-size: .86rem; }
+.step-inner details > summary { color: var(--muted); cursor: pointer; font-weight: 600; user-select: none; }
+.step-inner details[open] > summary { color: var(--text); margin-bottom: 10px; }
+.step-inner details .field:first-of-type { margin-top: 0; }
+.step-inner details .secondary { margin-top: 12px; }
+.hint { margin: 0 0 10px; color: var(--muted); font-size: .8rem; }
+.cli-output {
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.site-footer {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: .76rem;
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .page-header { padding: 20px 18px 16px; align-items: center; }
+  .brand { gap: 10px; }
+  .mark { width: 38px; height: 38px; }
+  .brand-title h1 { font-size: 1.25rem; white-space: nowrap; }
+  .shell { padding: 0 14px 28px; }
+  .step-toggle { padding: 13px 14px; }
+  .step-inner { padding: 14px; }
+  .step-actions { justify-content: stretch; }
+  .step-actions .primary { width: 100%; }
+  .runtime-grid { grid-template-columns: 1fr; }
+  .runtime-grid .full-width { grid-column: auto; }
+  .site-footer { padding: 14px 18px 22px; }
+}
+@media (max-width: 480px) {
+  .page-header { padding: 16px 12px 14px; }
+  .brand { gap: 8px; }
+  .mark { width: 34px; height: 34px; }
+  .brand-title h1 { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step, .step-panel { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="page-header">
+  <div class="brand">
+    <a class="brand-logo" href="https://github.com/tpc-pascal/extensions" aria-label="tpc-pascal/extensions on GitHub">
+      <svg class="mark" viewBox="0 0 224 224" aria-hidden="true" focusable="false">
+        <rect x="28" y="28" width="168" height="168" rx="48" fill="#05052B" stroke="#1A1A5C" stroke-width="3"/>
+        <g transform="translate(112 112)">
+          <g transform="rotate(-135) translate(8 0)"><rect width="54" height="28" rx="10" fill="#F5F5F5"/></g>
+          <g transform="rotate(135) translate(8 0)"><rect width="54" height="28" rx="10" fill="#F5F5F5"/></g>
+          <g transform="rotate(45) translate(8 0)"><rect width="54" height="28" rx="10" fill="#F5F5F5"/></g>
+          <g transform="rotate(-45) translate(14 0)"><rect width="54" height="28" rx="10" fill="#7878FF"/></g>
+        </g>
+      </svg>
+    </a>
+    <a class="brand-title" href="https://github.com/tpc-pascal/extensions/tree/main/catalog/notebooks/devkit-ai-strata">
+      <h1>devkit-ai-strata</h1>
+    </a>
+  </div>
+</header>
+
+<main class="shell">
+  <section aria-label="Launch Strata on Kaggle">
+    <ol class="steps">
+      <li class="step open" data-step="1">
+        <button class="step-toggle" type="button" id="step-1-toggle" aria-controls="step-1-panel" aria-expanded="true">
+          <span class="step-num" aria-hidden="true">1</span>
+          <span class="step-title">Get a Kaggle API token</span>
+        </button>
+        <div class="step-panel" id="step-1-panel" role="region" aria-labelledby="step-1-toggle">
+          <div class="step-body">
+            <div class="step-inner">
+              <p>Open <a href="https://www.kaggle.com/settings" target="_blank" rel="noopener noreferrer">Kaggle Settings → API</a>, then choose <strong>Create New Token</strong>.</p>
+              <p class="note">Phone or identity verification may be required.</p>
+              <div class="step-actions">
+                <button type="button" class="primary" data-continue="2">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step locked" data-step="2">
+        <button class="step-toggle" type="button" id="step-2-toggle" aria-controls="step-2-panel" aria-expanded="false" disabled>
+          <span class="step-num" aria-hidden="true">2</span>
+          <span class="step-title">Choose your notebook</span>
+        </button>
+        <div class="step-panel" id="step-2-panel" role="region" aria-labelledby="step-2-toggle" aria-hidden="true" inert>
+          <div class="step-body">
+            <div class="step-inner">
+              <div class="field">
+                <label for="kaggle-username">Kaggle username</label>
+                <input id="kaggle-username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+              </div>
+              <p id="persistence-notice" class="field-hint" role="status" aria-live="polite"></p>
+              <div class="field">
+                <label for="slug">Notebook name</label>
+                <input id="slug" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+              </div>
+              <div class="step-actions">
+                <button type="button" class="primary" data-continue="3">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step locked" data-step="3">
+        <button class="step-toggle" type="button" id="step-3-toggle" aria-controls="step-3-panel" aria-expanded="false" disabled>
+          <span class="step-num" aria-hidden="true">3</span>
+          <span class="step-title">Choose model and hardware</span>
+        </button>
+        <div class="step-panel" id="step-3-panel" role="region" aria-labelledby="step-3-toggle" aria-hidden="true" inert>
+          <div class="step-body">
+            <div class="step-inner">
+              <div class="runtime-grid">
+                <div class="field">
+                  <label for="preset">Model preset</label>
+                  <select id="preset">
+                    <option value="auto">Auto for selected Kaggle GPU</option>
+                    <option value="t4x2_qwen4_balanced">T4 x2 · Qwen 4 Balanced</option>
+                    <option value="t4x2_inkling_sq20">T4 x2 · Inkling SQ-20</option>
+                    <option value="t4x2_qwen4_ultra">T4 x2 · Qwen 4 Ultra</option>
+                    <option value="single_qwen4_compact">Single GPU · Qwen 4 Compact</option>
+                    <option value="single_inkling_sq10">Single GPU · Inkling SQ-10</option>
+                    <option value="single_inkling_sq15">Single GPU · Inkling SQ-15</option>
+                    <option value="custom">Custom model</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="checkbox-field" for="multi-gpu">
+                    <input id="multi-gpu" type="checkbox" checked>
+                    Use all available GPUs when supported
+                  </label>
+                </div>
+                <div id="custom-model-fields" class="field full-width" hidden>
+                  <div class="runtime-grid">
+                    <div class="field">
+                      <label for="custom-family">Custom model family</label>
+                      <input id="custom-family" type="text" maxlength="100" autocomplete="off">
+                    </div>
+                    <div class="field">
+                      <label for="custom-model">Custom model name</label>
+                      <input id="custom-model" type="text" maxlength="100" autocomplete="off">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="primary" data-continue="4">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step locked" data-step="4">
+        <button class="step-toggle" type="button" id="step-4-toggle" aria-controls="step-4-panel" aria-expanded="false" disabled>
+          <span class="step-num" aria-hidden="true">4</span>
+          <span class="step-title">Set runtime options</span>
+        </button>
+        <div class="step-panel" id="step-4-panel" role="region" aria-labelledby="step-4-toggle" aria-hidden="true" inert>
+          <div class="step-body">
+            <div class="step-inner">
+              <div class="runtime-grid">
+                <div class="field">
+                  <label for="context-size">Context size</label>
+                  <select id="context-size">
+                    <option>auto</option><option>16k</option><option>32k</option><option>64k</option><option>128k</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="vision-mode">Vision mode</label>
+                  <select id="vision-mode">
+                    <option>off</option><option>cpu</option><option>gpu</option><option>on</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="kv-cache">KV cache</label>
+                  <select id="kv-cache">
+                    <option>auto</option><option>int8</option><option>q4_0</option><option>k8v4</option><option>fp16</option>
+                  </select>
+                </div>
+              </div>
+              <details>
+                <summary>Advanced</summary>
+                <div class="field">
+                  <label for="port">Port (optional)</label>
+                  <input id="port" type="number" min="1024" max="65535" step="1">
+                  <p class="field-hint">Leave blank to use port 8090.</p>
+                </div>
+                <div class="field">
+                  <label for="data-dir">Data directory (optional)</label>
+                  <input id="data-dir" type="text" maxlength="200">
+                  <p class="field-hint">Leave blank to let the notebook choose.</p>
+                </div>
+              </details>
+              <div class="step-actions">
+                <button type="button" class="primary" data-continue="5">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step locked" data-step="5">
+        <button class="step-toggle" type="button" id="step-5-toggle" aria-controls="step-5-panel" aria-expanded="false" disabled>
+          <span class="step-num" aria-hidden="true">5</span>
+          <span class="step-title">Check and push</span>
+        </button>
+        <div class="step-panel" id="step-5-panel" role="region" aria-labelledby="step-5-toggle" aria-hidden="true" inert>
+          <div class="step-body">
+            <div class="step-inner">
+              <form id="push-form" autocomplete="off" novalidate>
+                <div class="field">
+                  <label for="token">Paste <code>kaggle.json</code> or API token</label>
+                  <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                </div>
+                <p class="note">Never saved.</p>
+                <div class="step-actions">
+                  <button id="local-cli-link" type="button" class="secondary">Use Local CLI instead</button>
+                  <button id="check-status-btn" type="button" class="secondary">Check Kaggle status</button>
+                </div>
+                <p id="status" class="status" role="status" aria-live="polite"></p>
+                <div class="field" id="update-confirmation" hidden>
+                  <label class="checkbox-field" for="confirm-update">
+                    <input id="confirm-update" type="checkbox">
+                    I confirm that I want to update this existing Kaggle notebook.
+                  </label>
+                </div>
+                <div class="step-actions">
+                  <button id="push-btn" type="submit" class="primary" disabled>Check status before pushing</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step locked" data-step="6">
+        <button class="step-toggle" type="button" id="step-6-toggle" aria-controls="step-6-panel" aria-expanded="false" disabled>
+          <span class="step-num" aria-hidden="true">6</span>
+          <span class="step-title">Run the notebook</span>
+        </button>
+        <div class="step-panel" id="step-6-panel" role="region" aria-labelledby="step-6-toggle" aria-hidden="true" inert>
+          <div class="step-body">
+            <div class="step-inner">
+              <p id="next" class="next" hidden><a id="kernel-link" class="launch-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+              <p>Set <code>GPU T4 x2</code> (or <code>P100</code>), Internet <code>On</code>, then <strong>Run all</strong>.</p>
+              <details id="local-cli">
+                <summary>Local CLI</summary>
+                <p class="hint">Requires Kaggle CLI and <code>~/.kaggle/kaggle.json</code>. The generated script never contains your key.</p>
+                <div class="field">
+                  <label for="cli-username">Kaggle username</label>
+                  <input id="cli-username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+                </div>
+                <button id="cli-btn" type="button" class="secondary">Generate Bash script</button>
+                <p id="cli-status" class="status" role="status" aria-live="polite"></p>
+                <pre id="cli-output" class="cli-output" hidden></pre>
+              </details>
+              <div class="step-actions">
+                <button type="button" class="primary" data-continue="7">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step locked" data-step="7">
+        <button class="step-toggle" type="button" id="step-7-toggle" aria-controls="step-7-panel" aria-expanded="false" disabled>
+          <span class="step-num" aria-hidden="true">7</span>
+          <span class="step-title">Connect</span>
+        </button>
+        <div class="step-panel" id="step-7-panel" role="region" aria-labelledby="step-7-toggle" aria-hidden="true" inert>
+          <div class="step-body">
+            <div class="step-inner">
+              <dl class="endpoints">
+                <div><dt>Web UI</dt><dd><code>PUBLIC_URL</code></dd></div>
+                <div><dt>API</dt><dd><code>PUBLIC_URL/v1</code></dd></div>
+                <div><dt>Monitor</dt><dd><code>PUBLIC_URL/monitor.html</code></dd></div>
+                <div><dt>API key</dt><dd><code>API_KEY</code></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+  </section>
+</main>
+
+<script src="./worker/worker-config.js"></script>
+<script>
+// Raw upstream notebook URL on GitHub; switch to this repo's raw URL if needed later.
+const NOTEBOOK_RAW_URL = "https://raw.githubusercontent.com/mrbit-dev/document-repo-AI/main/DEVKIT_AI_Strata_Kaggle_T4x2_P100_Cloudflare.ipynb";
+// Shared Cloudflare Worker URL for all notebook pages.
+const DEFAULT_WORKER_URL = window.EXTENSIONS_KAGGLE_WORKER_URL || "";
+// Default kernel slug on Kaggle.
+const DEFAULT_KERNEL_SLUG = "devkit-ai-strata";
+const SETTINGS_STORAGE_KEY = "extensions:notebooks:devkit-ai-strata:v1";
+const PRESETS = [
+  "auto",
+  "t4x2_qwen4_balanced",
+  "t4x2_inkling_sq20",
+  "t4x2_qwen4_ultra",
+  "single_qwen4_compact",
+  "single_inkling_sq10",
+  "single_inkling_sq15",
+  "custom",
+];
+const CONTEXT_SIZES = ["auto", "16k", "32k", "64k", "128k"];
+const VISION_MODES = ["off", "cpu", "gpu", "on"];
+const KV_CACHES = ["auto", "int8", "q4_0", "k8v4", "fp16"];
+
+const form = document.getElementById("push-form");
+const tokenInput = document.getElementById("token");
+const kaggleUsernameInput = document.getElementById("kaggle-username");
+const slugInput = document.getElementById("slug");
+const presetInput = document.getElementById("preset");
+const customModelFields = document.getElementById("custom-model-fields");
+const customFamilyInput = document.getElementById("custom-family");
+const customModelInput = document.getElementById("custom-model");
+const multiGpuInput = document.getElementById("multi-gpu");
+const contextSizeInput = document.getElementById("context-size");
+const visionModeInput = document.getElementById("vision-mode");
+const kvCacheInput = document.getElementById("kv-cache");
+const portInput = document.getElementById("port");
+const dataDirInput = document.getElementById("data-dir");
+const checkStatusBtn = document.getElementById("check-status-btn");
+const pushBtn = document.getElementById("push-btn");
+const updateConfirmation = document.getElementById("update-confirmation");
+const confirmUpdateInput = document.getElementById("confirm-update");
+const statusEl = document.getElementById("status");
+const persistenceNotice = document.getElementById("persistence-notice");
+const nextEl = document.getElementById("next");
+const kernelLink = document.getElementById("kernel-link");
+const remoteCheck = { target: null, exists: null };
+let requestInProgress = false;
+
+const steps = Array.from(document.querySelectorAll(".step"));
+const stepByNumber = new Map(steps.map((step) => [step.dataset.step, step]));
+const wizardState = { unlocked: new Set(["1"]), done: new Set(), current: "1" };
+
+function setStatus(message, kind) {
+  statusEl.textContent = message || "";
+  statusEl.className = "status" + (kind ? " " + kind : "");
+}
+
+function setPersistenceNotice(message) {
+  persistenceNotice.textContent = message;
+}
+
+function saveSettings() {
+  const saved = {
+    username: kaggleUsernameInput.value,
+    slug: slugInput.value,
+    preset: presetInput.value,
+    customFamily: customFamilyInput.value,
+    customModel: customModelInput.value,
+    useMultiGpu: multiGpuInput.checked,
+    contextSize: contextSizeInput.value,
+    visionMode: visionModeInput.value,
+    kvCache: kvCacheInput.value,
+    port: portInput.value,
+    dataDir: dataDirInput.value,
+  };
+  try {
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(saved));
+    setPersistenceNotice("");
+  } catch {
+    setPersistenceNotice("This browser could not save settings locally; they will reset after refresh.");
+  }
+}
+
+function restoreSettings() {
+  let saved;
+  try {
+    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+    if (!raw) return;
+    saved = JSON.parse(raw);
+  } catch {
+    setPersistenceNotice("Saved settings could not be read; defaults are shown.");
+    return;
+  }
+  if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
+    setPersistenceNotice("Saved settings are invalid; defaults are shown.");
+    return;
+  }
+  if (typeof saved.username === "string" && saved.username.length <= 50) {
+    kaggleUsernameInput.value = saved.username;
+  }
+  if (typeof saved.slug === "string" && saved.slug.length <= 100) {
+    slugInput.value = saved.slug;
+  }
+  if (PRESETS.includes(saved.preset)) presetInput.value = saved.preset;
+  if (typeof saved.customFamily === "string" && saved.customFamily.length <= 100) {
+    customFamilyInput.value = saved.customFamily;
+  }
+  if (typeof saved.customModel === "string" && saved.customModel.length <= 100) {
+    customModelInput.value = saved.customModel;
+  }
+  if (typeof saved.useMultiGpu === "boolean") multiGpuInput.checked = saved.useMultiGpu;
+  if (CONTEXT_SIZES.includes(saved.contextSize)) contextSizeInput.value = saved.contextSize;
+  if (VISION_MODES.includes(saved.visionMode)) visionModeInput.value = saved.visionMode;
+  if (KV_CACHES.includes(saved.kvCache)) kvCacheInput.value = saved.kvCache;
+  if (typeof saved.port === "string" && /^\d{1,5}$/.test(saved.port)) portInput.value = saved.port;
+  if (typeof saved.dataDir === "string" && saved.dataDir.length <= 200) dataDirInput.value = saved.dataDir;
+  const cliUsernameInput = document.getElementById("cli-username");
+  if (cliUsernameInput) cliUsernameInput.value = kaggleUsernameInput.value;
+}
+
+function clearTextboxes() {
+  tokenInput.value = "";
+  kaggleUsernameInput.value = "";
+  slugInput.value = "";
+  customFamilyInput.value = "";
+  customModelInput.value = "";
+  portInput.value = "";
+  dataDirInput.value = "";
+  const cliUsernameInput = document.getElementById("cli-username");
+  if (cliUsernameInput) cliUsernameInput.value = "";
+}
+
+function runtimeSettings() {
+  if (!PRESETS.includes(presetInput.value)) throw new Error("Choose a valid model preset.");
+  if (!CONTEXT_SIZES.includes(contextSizeInput.value)) throw new Error("Choose a valid context size.");
+  if (!VISION_MODES.includes(visionModeInput.value)) throw new Error("Choose a valid vision mode.");
+  if (!KV_CACHES.includes(kvCacheInput.value)) throw new Error("Choose a valid KV cache mode.");
+
+  const customFamily = customFamilyInput.value.trim();
+  const customModel = customModelInput.value.trim();
+  if (presetInput.value === "custom" && (!customFamily || !customModel)) {
+    throw new Error("Enter both a custom model family and model name.");
+  }
+  const portValue = portInput.value.trim();
+  const port = portValue ? Number(portValue) : 8090;
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+    throw new Error("Port must be a whole number between 1024 and 65535.");
+  }
+  const dataDir = dataDirInput.value.trim();
+  if (dataDir && (!dataDir.startsWith("/") || dataDir.includes("\0"))) {
+    throw new Error("Data directory must be an absolute path.");
+  }
+
+  return {
+    preset: presetInput.value,
+    customFamily,
+    customModel,
+    useMultiGpu: multiGpuInput.checked,
+    contextSize: contextSizeInput.value,
+    visionMode: visionModeInput.value,
+    kvCache: kvCacheInput.value,
+    port,
+    dataDir,
+  };
+}
+
+function renderRuntimeFields() {
+  customModelFields.hidden = presetInput.value !== "custom";
+}
+
+function applyRuntimeSettings(notebook, settings) {
+  const cell = notebook.cells.find(
+    (item) => item.cell_type === "code" && item.id === "kaggle-sec3-code",
+  );
+  if (!cell) throw new Error("Notebook configuration cell was not found.");
+
+  let source = Array.isArray(cell.source) ? cell.source.join("") : cell.source;
+  if (typeof source !== "string") throw new Error("Notebook configuration cell is invalid.");
+  const assignments = {
+    PRESET: JSON.stringify(settings.preset),
+    CUSTOM_FAMILY: JSON.stringify(settings.customFamily),
+    CUSTOM_MODEL: JSON.stringify(settings.customModel),
+    USE_MULTI_GPU: settings.useMultiGpu ? "True" : "False",
+    CONTEXT_SIZE: JSON.stringify(settings.contextSize),
+    VISION_MODE: JSON.stringify(settings.visionMode),
+    KV_CACHE: JSON.stringify(settings.kvCache),
+    PORT: String(settings.port),
+    DATA_DIR: settings.dataDir ? JSON.stringify(settings.dataDir) : "BEST_DATA_DIR",
+  };
+  for (const [name, value] of Object.entries(assignments)) {
+    const assignment = new RegExp(`^${name}\\s*=.*$`, "gm");
+    const matches = source.match(assignment) || [];
+    if (matches.length !== 1) {
+      throw new Error(`Expected one ${name} setting in the notebook, found ${matches.length}.`);
+    }
+    source = source.replace(assignment, () => `${name} = ${value}`);
+  }
+  cell.source = source;
+  return notebook;
+}
+
+function targetKey(workerUrl, owner, slug) {
+  return `${workerUrl}\n${owner.toLowerCase()}\n${slug}`;
+}
+
+function invalidateRemoteCheck() {
+  remoteCheck.target = null;
+  remoteCheck.exists = null;
+  confirmUpdateInput.checked = false;
+  updateConfirmation.hidden = true;
+  updatePushButton();
+}
+
+function updatePushButton() {
+  let workerUrl = "";
+  try {
+    workerUrl = resolveWorkerUrl(DEFAULT_WORKER_URL);
+  } catch {
+    workerUrl = "";
+  }
+  const owner = kaggleUsernameInput.value.trim();
+  const slug = (slugInput.value.trim() || DEFAULT_KERNEL_SLUG).toLowerCase();
+  const matches = Boolean(workerUrl)
+    && validOwner(owner)
+    && validSlug(slug)
+    && remoteCheck.target === targetKey(workerUrl, owner, slug);
+  updateConfirmation.hidden = !matches || !remoteCheck.exists;
+  if (requestInProgress) {
+    pushBtn.disabled = true;
+  } else if (!matches) {
+    pushBtn.disabled = true;
+    pushBtn.textContent = "Check status before pushing";
+  } else if (remoteCheck.exists) {
+    pushBtn.disabled = !confirmUpdateInput.checked;
+    pushBtn.textContent = "Update existing notebook";
+  } else {
+    pushBtn.disabled = false;
+    pushBtn.textContent = "Create notebook on Kaggle";
+  }
+}
+
+restoreSettings();
+clearTextboxes();
+renderRuntimeFields();
+updatePushButton();
+window.addEventListener("pageshow", clearTextboxes);
+
+const watchedInputs = new Set([
+  tokenInput,
+  kaggleUsernameInput,
+  slugInput,
+  presetInput,
+  customFamilyInput,
+  customModelInput,
+  multiGpuInput,
+  contextSizeInput,
+  visionModeInput,
+  kvCacheInput,
+  portInput,
+  dataDirInput,
+]);
+
+document.addEventListener("input", (event) => {
+  if (event.target === confirmUpdateInput) {
+    updatePushButton();
+    return;
+  }
+  if (!watchedInputs.has(event.target)) return;
+  if (event.target !== tokenInput) saveSettings();
+  invalidateRemoteCheck();
+  nextEl.hidden = true;
+  setStatus("Settings changed; check Kaggle status again before pushing.");
+});
+document.addEventListener("change", (event) => {
+  if (event.target === presetInput) renderRuntimeFields();
+  if (event.target === confirmUpdateInput) updatePushButton();
+  else if (watchedInputs.has(event.target)) {
+    if (event.target !== tokenInput) saveSettings();
+    invalidateRemoteCheck();
+    nextEl.hidden = true;
+  }
+});
+
+function unlockStep(number) {
+  const id = String(number);
+  const step = stepByNumber.get(id);
+  if (!step) return;
+  wizardState.unlocked.add(id);
+  step.classList.remove("locked");
+  step.querySelector(".step-toggle").disabled = false;
+}
+
+function openStep(number, options) {
+  const id = String(number);
+  unlockStep(id);
+  wizardState.current = id;
+  const opts = options || {};
+  for (const step of steps) {
+    const isOpen = step.dataset.step === id;
+    const toggle = step.querySelector(".step-toggle");
+    const panel = step.querySelector(".step-panel");
+    step.classList.toggle("open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) toggle.setAttribute("aria-current", "step");
+    else toggle.removeAttribute("aria-current");
+    panel.setAttribute("aria-hidden", String(!isOpen));
+    if (isOpen) panel.removeAttribute("inert");
+    else panel.setAttribute("inert", "");
+    if (isOpen && opts.focus !== false) toggle.focus();
+  }
+}
+
+function completeStep(number) {
+  const id = String(number);
+  if (wizardState.done.has(id)) return;
+  wizardState.done.add(id);
+  const step = stepByNumber.get(id);
+  if (!step) return;
+  step.classList.add("done");
+  const numberEl = step.querySelector(".step-num");
+  if (numberEl) numberEl.textContent = "✓";
+}
+
+for (const step of steps) {
+  const toggle = step.querySelector(".step-toggle");
+  toggle.addEventListener("click", () => {
+    if (step.classList.contains("locked")) return;
+    openStep(step.dataset.step, { focus: false });
+  });
+}
+
+for (const button of document.querySelectorAll("[data-continue]")) {
+  button.addEventListener("click", () => {
+    const from = button.closest(".step").dataset.step;
+    completeStep(from);
+    openStep(button.dataset.continue);
+  });
+}
+
+openStep("1", { focus: false });
+
+function parseCredentials(raw, usernameOverride = "") {
+  let data;
+  const pasted = raw.trim();
+  if (pasted.startsWith("KGAT_")) {
+    data = { token: pasted };
+  } else {
+    try {
+      data = JSON.parse(pasted);
+    } catch {
+      throw new Error("Invalid credential: paste kaggle.json or a KGAT_ API token.");
+    }
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("Credential must be a kaggle.json object or a KGAT_ API token.");
+  }
+  const fileUsername = typeof data.username === "string" ? data.username.trim() : "";
+  const username = fileUsername || usernameOverride.trim();
+  const key = typeof data.key === "string" ? data.key.trim() : "";
+  const tokenFields = ["token", "api_token", "apiToken", "access_token", "accessToken", "API Token"];
+  const tokenField = tokenFields.find((field) => typeof data[field] === "string" && data[field].trim());
+  const apiToken = tokenField ? data[tokenField].trim() : (key.startsWith("KGAT_") ? key : "");
+
+  if (apiToken) {
+    if (!apiToken.startsWith("KGAT_")) throw new Error("Kaggle API tokens must start with KGAT_.");
+    if (!username) throw new Error("Enter your Kaggle username when using a token-only API credential.");
+    return { username, apiToken, authType: "bearer" };
+  }
+
+  if (!username || !key) throw new Error("Legacy kaggle.json must contain username and key.");
+  return { username, key, authType: "basic" };
+}
+
+function validSlug(value) {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+}
+
+function validOwner(value) {
+  return /^[A-Za-z0-9_-]{1,50}$/.test(value);
+}
+
+function resolveWorkerUrl(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error("The shared Kaggle Worker URL is not configured.");
+  }
+  const raw = value.trim().replace(/\/+$/, "");
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    throw new Error("Proxy Worker URL is not valid.");
+  }
+  if (parsed.protocol !== "https:") throw new Error("Proxy Worker URL must use https://.");
+  return raw;
+}
+
+function statusEndpoint(workerUrl, owner, slug) {
+  const endpoint = new URL("/status", workerUrl);
+  endpoint.searchParams.set("owner", owner);
+  endpoint.searchParams.set("slug", slug);
+  return endpoint.href;
+}
+
+function pushEndpoint(workerUrl) {
+  return new URL("/push", workerUrl).href;
+}
+
+function normalizeNotebook(notebook) {
+  if (!notebook || !Array.isArray(notebook.cells)) throw new Error("Raw notebook is not valid.");
+  const copy = JSON.parse(JSON.stringify(notebook));
+  for (const cell of copy.cells) {
+    if (cell.cell_type === "code") cell.outputs = [];
+    if (Array.isArray(cell.source)) cell.source = cell.source.join("");
+  }
+  return copy;
+}
+
+function basicAuth(username, key) {
+  const bytes = new TextEncoder().encode(`${username}:${key}`);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return "Basic " + btoa(binary);
+}
+
+function authorizationHeader(credentials) {
+  return credentials.authType === "bearer"
+    ? `Bearer ${credentials.apiToken}`
+    : basicAuth(credentials.username, credentials.key);
+}
+
+function setRequestInProgress(value) {
+  requestInProgress = value;
+  checkStatusBtn.disabled = value;
+  updatePushButton();
+}
+
+checkStatusBtn.addEventListener("click", async () => {
+  invalidateRemoteCheck();
+  nextEl.hidden = true;
+  let credentials = null;
+  try {
+    if (!tokenInput.value.trim()) throw new Error("Paste kaggle.json or a KGAT_ API token first.");
+    credentials = parseCredentials(tokenInput.value, kaggleUsernameInput.value);
+    if (!validOwner(credentials.username)) {
+      throw new Error("Kaggle username may contain only letters, numbers, underscores, and hyphens.");
+    }
+    const workerUrl = resolveWorkerUrl(DEFAULT_WORKER_URL);
+    const slug = (slugInput.value.trim() || DEFAULT_KERNEL_SLUG).toLowerCase();
+    if (!validSlug(slug)) throw new Error("kernel_slug may only contain lowercase letters, numbers, and hyphens.");
+
+    kaggleUsernameInput.value = credentials.username;
+    saveSettings();
+    setRequestInProgress(true);
+    setStatus("Checking this notebook on Kaggle…", "busy");
+
+    const response = await fetch(statusEndpoint(workerUrl, credentials.username, slug), {
+      method: "GET",
+      headers: { Authorization: authorizationHeader(credentials) },
+      cache: "no-store",
+    });
+    const detail = (await response.text()).trim().slice(0, 240);
+    if (
+      response.status === 404
+      && response.headers.get("X-Proxy-Upstream") === "kaggle"
+    ) {
+      remoteCheck.target = targetKey(workerUrl, credentials.username, slug);
+      remoteCheck.exists = false;
+      setStatus(`No notebook found for ${credentials.username}/${slug}. You can create it.`, "ok");
+      return;
+    }
+    if (response.status === 401) throw new Error("Kaggle rejected these credentials. Check the token or kaggle.json.");
+    if (response.status === 403) throw new Error("Kaggle denied access. Check the username and notebook permissions.");
+    if (response.status === 429) throw new Error("Kaggle rate-limited the status check. Wait and try again.");
+    if (!response.ok) {
+      const source = response.headers.get("X-Proxy-Upstream") === "kaggle" ? "Kaggle" : "Worker";
+      throw new Error(`${source} status check failed (${response.status})${detail ? `: ${detail}` : "."}`);
+    }
+
+    remoteCheck.target = targetKey(workerUrl, credentials.username, slug);
+    remoteCheck.exists = true;
+    setStatus(`Found ${credentials.username}/${slug}. Confirm before updating it.`, "ok");
+  } catch (error) {
+    setStatus(error instanceof Error ? error.message : "Could not check Kaggle status.", "error");
+  } finally {
+    credentials = null;
+    setRequestInProgress(false);
+  }
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  nextEl.hidden = true;
+  setStatus("");
+
+  let credentials = null;
+  try {
+    if (!tokenInput.value.trim()) throw new Error("Paste kaggle.json or a KGAT_ API token.");
+    credentials = parseCredentials(tokenInput.value, kaggleUsernameInput.value);
+    if (!validOwner(credentials.username)) {
+      throw new Error("Kaggle username may contain only letters, numbers, underscores, and hyphens.");
+    }
+
+    const workerUrl = resolveWorkerUrl(DEFAULT_WORKER_URL);
+    const slug = (slugInput.value.trim() || DEFAULT_KERNEL_SLUG).toLowerCase();
+    if (!validSlug(slug)) throw new Error("kernel_slug may only contain lowercase letters, numbers, and hyphens.");
+    if (remoteCheck.target !== targetKey(workerUrl, credentials.username, slug)) {
+      throw new Error("Check Kaggle status again before pushing; the username or slug may have changed.");
+    }
+    if (remoteCheck.exists && !confirmUpdateInput.checked) {
+      throw new Error("Confirm the existing notebook update before pushing.");
+    }
+    const settings = runtimeSettings();
+
+    kaggleUsernameInput.value = credentials.username;
+    saveSettings();
+    setRequestInProgress(true);
+    setStatus(
+      remoteCheck.exists ? "Loading notebook and updating Kaggle…" : "Loading notebook and creating it on Kaggle…",
+      "busy",
+    );
+
+    const notebookRes = await fetch(NOTEBOOK_RAW_URL, { cache: "no-store" });
+    if (!notebookRes.ok) throw new Error(`Could not load notebook (${notebookRes.status}).`);
+    const notebook = applyRuntimeSettings(normalizeNotebook(await notebookRes.json()), settings);
+
+    const payload = {
+      slug: `${credentials.username}/${slug}`,
+      newTitle: slug.replace(/-/g, " "),
+      text: JSON.stringify(notebook),
+      language: "python",
+      kernelType: "notebook",
+      isPrivate: true,
+      enableGpu: true,
+      enableInternet: true,
+    };
+
+    const pushRes = await fetch(pushEndpoint(workerUrl), {
+      method: "POST",
+      headers: {
+        Authorization: authorizationHeader(credentials),
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    const reply = await pushRes.text();
+
+    if (!pushRes.ok) {
+      const detail = reply.trim().slice(0, 300);
+      setStatus(
+        `Kaggle returned ${pushRes.status}${detail ? ": " + detail : ""}. Check the credentials, username, Worker URL, or Kaggle identity/phone verification.`,
+        "error",
+      );
+      return;
+    }
+
+    const link = `https://www.kaggle.com/code/${encodeURIComponent(credentials.username)}/${encodeURIComponent(slug)}`;
+    tokenInput.value = "";
+    credentials = null;
+    remoteCheck.target = null;
+    remoteCheck.exists = null;
+    confirmUpdateInput.checked = false;
+    updateConfirmation.hidden = true;
+
+    kernelLink.textContent = "Open private notebook →";
+    kernelLink.href = link;
+    nextEl.hidden = false;
+    setStatus("Notebook created or updated. Check its status again before another push.", "ok");
+    completeStep("5");
+    openStep("6");
+  } catch (error) {
+    setStatus(error instanceof Error ? error.message : "Something went wrong.", "error");
+  } finally {
+    credentials = null;
+    setRequestInProgress(false);
+  }
+});
+
+const cliBtn = document.getElementById("cli-btn");
+const localCliLink = document.getElementById("local-cli-link");
+const cliOutput = document.getElementById("cli-output");
+const cliUsername = document.getElementById("cli-username");
+const cliStatus = document.getElementById("cli-status");
+
+localCliLink.addEventListener("click", () => openStep("6"));
+
+function setCliStatus(message, kind) {
+  cliStatus.textContent = message || "";
+  cliStatus.className = "status" + (kind ? " " + kind : "");
+}
+
+cliBtn.addEventListener("click", async () => {
+  cliBtn.disabled = true;
+  try {
+    const username = (cliUsername.value.trim() || kaggleUsernameInput.value.trim());
+    const slug = (slugInput.value.trim() || DEFAULT_KERNEL_SLUG).toLowerCase();
+    if (!validOwner(username)) {
+      throw new Error("Local CLI username may contain only letters, numbers, underscores, and hyphens.");
+    }
+    if (!validSlug(slug)) {
+      throw new Error("kernel_slug may only contain lowercase letters, numbers, and hyphens.");
+    }
+    const settings = runtimeSettings();
+    let settingsBytes = "";
+    for (const byte of new TextEncoder().encode(JSON.stringify(settings))) {
+      settingsBytes += String.fromCharCode(byte);
+    }
+    const encodedSettings = btoa(settingsBytes);
+    const title = slug.replace(/-/g, " ");
+
+    cliOutput.textContent = `set -euo pipefail
+kdir="$(mktemp -d)"
+trap 'rm -rf "$kdir"' EXIT
+curl -fsSL "${NOTEBOOK_RAW_URL}" -o "$kdir/notebook.ipynb"
+python3 - "$kdir/notebook.ipynb" '${encodedSettings}' <<'PY'
+import base64
+import json
+import re
+import sys
+
+notebook_path, encoded_settings = sys.argv[1:3]
+settings = json.loads(base64.b64decode(encoded_settings))
+with open(notebook_path, encoding="utf-8") as stream:
+    notebook = json.load(stream)
+cell = next(
+    (
+        item for item in notebook.get("cells", [])
+        if item.get("cell_type") == "code" and item.get("id") == "kaggle-sec3-code"
+    ),
+    None,
+)
+if cell is None:
+    raise SystemExit("Notebook configuration cell was not found.")
+source = cell.get("source", [])
+source = "".join(source) if isinstance(source, list) else source
+values = {
+    "PRESET": json.dumps(settings["preset"]),
+    "CUSTOM_FAMILY": json.dumps(settings["customFamily"]),
+    "CUSTOM_MODEL": json.dumps(settings["customModel"]),
+    "USE_MULTI_GPU": "True" if settings["useMultiGpu"] else "False",
+    "CONTEXT_SIZE": json.dumps(settings["contextSize"]),
+    "VISION_MODE": json.dumps(settings["visionMode"]),
+    "KV_CACHE": json.dumps(settings["kvCache"]),
+    "PORT": str(settings["port"]),
+    "DATA_DIR": json.dumps(settings["dataDir"]) if settings["dataDir"] else "BEST_DATA_DIR",
+}
+for name, value in values.items():
+    pattern = re.compile(rf"^{re.escape(name)}\\s*=.*$", re.MULTILINE)
+    source, count = pattern.subn(lambda _: f"{name} = {value}", source)
+    if count != 1:
+        raise SystemExit(f"Expected one {name} setting, found {count}.")
+cell["source"] = source.splitlines(keepends=True)
+with open(notebook_path, "w", encoding="utf-8") as stream:
+    json.dump(notebook, stream, ensure_ascii=False)
+PY
+cat > "$kdir/kernel-metadata.json" <<'JSON'
+{
+  "id": "${username}/${slug}",
+  "title": "${title}",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true
+}
+JSON
+kaggle kernels push -p "$kdir"`;
+    cliOutput.hidden = false;
+    setCliStatus("");
+  } catch (error) {
+    setCliStatus(error instanceof Error ? error.message : "Could not prepare the Local CLI script.", "error");
+  } finally {
+    cliBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
