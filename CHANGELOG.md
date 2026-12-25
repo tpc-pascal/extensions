@@ -31,4 +31,6 @@ All notable changes to Extensions are documented here.
 
 - Describe `mcp-profile` modes, work-function groups, discovery, classification, applying, and reporting in `catalog/commands/mcp-profile.md`.
 
+- Add the `plugin-profile` command for plugin work groups, `core`, `off`, and `show`.
+
 - Add the `version-backup` skill for numbered GitHub archives.
