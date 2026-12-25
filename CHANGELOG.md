@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `Experiential Labs` provider reference in `catalog/providers/experiential-labs.md`.
+
 - Add the `EdgeOne` provider reference in `catalog/providers/edgeone.md`.
 
 - Add the `CodexFosta` provider reference in `catalog/providers/codexfosta.md`.
