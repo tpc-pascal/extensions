@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `GonkaBroker` provider reference in `catalog/providers/gonkabroker.md`.
+
 - Add the `FreeTTS` provider reference in `catalog/providers/freetts.md`.
 
 - Add the `FreePiAI` provider reference in `catalog/providers/freepiai.md`.
