@@ -16,3 +16,5 @@ All notable changes to Extensions are documented here.
 - Add `scripts/check.py` and a CI workflow validating categories, skill metadata, links, and scripts.
 
 - Add repository conventions, commit message, and validation guides under `docs/`, including the first-party folder and third-party reference skill layout.
+
+- Add `catalog/prompts/research-open-source-first.md` as a reusable research-first prompt.
