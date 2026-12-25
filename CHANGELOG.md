@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `APINex` provider reference in `catalog/providers/apinex.md`.
+
 - Add the `Apify` provider reference in `catalog/providers/apify.md`.
 
 - Add the `Api.Airforce` provider reference in `catalog/providers/api-airforce.md`.
