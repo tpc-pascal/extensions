@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#05052b">
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #05052b;
+      --panel: #0e0e4a;
+      --border: #4a4a92;
+      --text: #f5f5f5;
+      --blue: #0000f2;
+      --blue-hover: #7878ff;
+      --focus: #a3a3ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--background); }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    a { color: var(--text); text-underline-offset: 0.2em; }
+    a:hover { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+    .shell {
+      width: min(100% - 2rem, 68rem);
+      margin-inline: auto;
+    }
+
+    main { padding-block: clamp(3rem, 8vw, 6rem); }
+
+    .intro {
+      max-width: 48rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--panel);
+    }
+
+    .intro-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: block;
+      flex: 0 0 auto;
+      width: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    .logo img { display: block; width: 100%; height: auto; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 7vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+    }
+
+    h1 a { text-decoration: none; }
+    h1 a:hover { color: var(--text); }
+
+    .summary {
+      max-width: 68ch;
+      margin-block: 1.25rem 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .action {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--blue);
+      border-radius: 0.5rem;
+      background: var(--blue);
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .action:hover {
+      border-color: var(--blue-hover);
+      background: #0000f2;
+      color: var(--text);
+    }
+
+    .content {
+      max-width: 48rem;
+      margin-top: 2.5rem;
+    }
+
+    .content section + section { margin-top: 2rem; }
+    h2 { margin-bottom: 0.5rem; font-size: 1.35rem; }
+    p, ol, ul { max-width: 68ch; }
+    footer { padding-block: 1.5rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 36rem) {
+      .shell { width: min(100% - 1.25rem, 68rem); }
+      .intro { border-radius: 0.75rem; }
+      .action { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace placeholders, tailor the sections, and remove anything irrelevant. -->
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-title">
+        <a class="logo" href="https://github.com/tpc-pascal/extensions" aria-label="Extensions repository">
+          <img src="../../../assets/logo.svg" alt="">
+        </a>
+        <h1 id="page-title">
+          <a href="{{NOTEBOOK_FOLDER_URL}}">{{NOTEBOOK_TITLE}}</a>
+        </h1>
+      </div>
+      <p class="summary">{{ONE_SENTENCE_SUMMARY}}</p>
+      <div class="actions">
+        <a class="action" href="{{NOTEBOOK_SOURCE_URL}}">Open notebook</a>
+      </div>
+    </section>
+
+    <div class="content">
+      <section aria-labelledby="getting-started">
+        <h2 id="getting-started">Getting started</h2>
+        <ol>
+          <li>{{FIRST_STEP}}</li>
+          <li>{{SECOND_STEP}}</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="requirements">
+        <h2 id="requirements">Requirements</h2>
+        <p>{{PREREQUISITES}}</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p>Proudly brought to you by <a href="https://github.com/tpc-pascal">@tpc-pascal</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

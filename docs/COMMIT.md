@@ -9,8 +9,8 @@
 - Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `perf`, `test`, `build`,
   `ci`.
 - Scopes: a category name from the README Contents table (`skills`,
-  `plugins`, `mcps`, `mods`, `commands`, `prompts`, `providers`, without the
-  `catalog/` prefix) or an area (`repo`, `scripts`, `docs`).
+  `plugins`, `mcps`, `mods`, `commands`, `prompts`, `providers`, `notebooks`,
+  without the `catalog/` prefix) or an area (`repo`, `scripts`, `docs`).
 - Use `feat` for any change under a category listed in the README Contents
   table, even documentation-only ones.
 - Suffix: `reference` when the commit only points to someone else's bundle,

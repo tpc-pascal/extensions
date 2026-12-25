@@ -9,11 +9,15 @@ and new extensions are welcome. Participation is covered by the
 
 1. Pick the category that matches the extension: `catalog/skills/`,
    `catalog/plugins/`, `catalog/mcps/`, `catalog/mods/`, `catalog/commands/`,
-   `catalog/prompts/`, or `catalog/providers/`.
+   `catalog/prompts/`, `catalog/providers/`, or `catalog/notebooks/`.
    For `catalog/skills/`: use a folder (`catalog/skills/<name>/SKILL.md` plus
    references, scripts, or assets) for a first-party skill maintained here, and
    a single `catalog/skills/<name>.md` reference (title, `## Upstream` official
    GitHub URL, `## Functionality`, no copied source) for a third-party skill.
+   For `catalog/notebooks/`: give each notebook its own folder containing
+   `notebook.ipynb`, `README.md`, and a custom `index.html` based on the
+   [notebook page template](docs/templates/notebook-page.html). Keep the source
+   notebook unchanged; additional assets and proxy files may stay in the folder.
 2. Keep the extension usable from any compatible platform. Platform-specific
    launchers, aliases, permission files, and client glue stay outside this
    repository.
@@ -31,9 +35,10 @@ and new extensions are welcome. Participation is covered by the
 ## Validation
 
 - Run the repository check before publishing: `python3 scripts/check.py`. It
-  validates the category layout, `SKILL.md` frontmatter, relative Markdown
-  links, and the syntax of shipped Python and shell scripts. CI runs the same
-  check on every push and pull request.
+  validates the category layout, required notebook files, `SKILL.md`
+  frontmatter, relative Markdown links, and the syntax of shipped Python and
+  shell scripts. CI runs the same check and focused tests on every push and
+  pull request.
 - Check that every `SKILL.md` has valid `name` and `description` frontmatter.
 - Run any script shipped with an extension against a throwaway directory before
   publishing it.

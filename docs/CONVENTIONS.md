@@ -13,8 +13,8 @@
   `REQUIRED_CATEGORIES`; the first entry removes the marker.
   The same commit adds its `README.md` Contents row with its purpose and
   category-specific installation instructions and refreshed entry count.
-  `catalog/mods/`, `catalog/commands/`, `catalog/prompts/`, and
-  `catalog/providers/`.
+  `catalog/mods/`, `catalog/commands/`, `catalog/prompts/`,
+  `catalog/providers/`, and `catalog/notebooks/`.
 - Classification: one entry per bundle under its primary integration; a
   plugin that also ships an MCP server stays in `catalog/plugins/`, and
   standalone MCP references live in `catalog/mcps/` by upstream repository
@@ -27,6 +27,11 @@
 - `catalog/providers/<slug>.md` is a provider record: an H1 with the backticked
   provider name and one four-column table row for `Provider`, `Base URL`,
   `Tier`, and `Get key`; the filename is the provider slug.
+- `catalog/notebooks/<notebook>/` contains one notebook: the original
+  `notebook.ipynb`, one `README.md` with `## Upstream` and `## Functionality`,
+  and a custom `index.html` based on the
+  [shared page template](templates/notebook-page.html). Keep notebook bytes
+  and text unchanged; supporting assets and proxy files may stay in the folder.
 
 ## Naming
 
