@@ -21,3 +21,5 @@ All notable changes to Extensions are documented here.
 - Add `catalog/prompts/research-open-source-first.md` as a reusable research-first prompt.
 
 - Add the `thesis` skill for academic report PDFs.
+
+- Add the `project-memory` skill for shared workspace organization, including the `input/` and `output/` project layout.
