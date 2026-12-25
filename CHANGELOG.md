@@ -27,4 +27,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `de-slopify-designs` skill for intentional UI and UX design.
 
+- Add the `mcp-profile` command for MCP work groups, `core`, `off`, and `show`.
+
+- Describe `mcp-profile` modes, work-function groups, discovery, classification, applying, and reporting in `catalog/commands/mcp-profile.md`.
+
 - Add the `version-backup` skill for numbered GitHub archives.
