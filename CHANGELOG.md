@@ -73,6 +73,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `ponytail` plugin reference.
 
+- Add the `plannotator` plugin reference.
+
 - Add the `n8n` MCP reference.
 
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
