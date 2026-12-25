@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `XingChiaPi` provider reference in `catalog/providers/xingchiapi.md`.
+
 - Add the `WusRouter` provider reference in `catalog/providers/wusrouter.md`.
 
 - Add the `UnoRouter` provider reference in `catalog/providers/unorouter.md`.
