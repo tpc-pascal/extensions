@@ -14,6 +14,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 
 | Category | Purpose | Installation | Entries |
 | --- | --- | --- | --- |
+| [`prompts/`](catalog/prompts/) | Reusable agent prompts and instructions | Add the prompt to the host's prompt library or workflow. | 0 |
 
 ## Validation
 
