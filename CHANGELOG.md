@@ -11,6 +11,7 @@ All notable changes to Extensions are documented here.
 ### Added
 
 - Show automatically refreshed entry counts for each category in the README Contents table.
+- Scaffold the `plugins` category before its first entry.
 - Scaffold the `mcps` category before its first entry.
 - Scaffold the `commands` category before its first entry.
 - Scaffold the `skills` category before its first entry.
