@@ -101,6 +101,8 @@ All notable changes to Extensions are documented here.
 
 - Add the `antigravity-mcp` MCP reference.
 
+- Add the `opencode-dynamic-context-pruning` plugin reference.
+
 - Add the `n8n` MCP reference.
 
 - Add the `command-profile` command for command work groups, `core`, `off`, and `show`.
