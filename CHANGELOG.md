@@ -15,6 +15,8 @@ All notable changes to Extensions are documented here.
 
 ### Added
 
+- Add the `FreePiAI` provider reference in `catalog/providers/freepiai.md`.
+
 - Add the `FreeModel` provider reference in `catalog/providers/freemodel.md`.
 
 - Add the `Free AI` provider reference in `catalog/providers/free-ai.md`.
