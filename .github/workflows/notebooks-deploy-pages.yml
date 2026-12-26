@@ -1,0 +1,52 @@
+name: "notebooks: deploy Pages"
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Stage notebook pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          index_files=(catalog/notebooks/*/index.html)
+          if ((${#index_files[@]} == 0)); then
+            echo "No notebook pages found (expected catalog/notebooks/<slug>/index.html)." >&2
+            exit 1
+          fi
+          for index_file in "${index_files[@]}"; do
+            notebook_dir="${index_file%/index.html}"
+            slug="${notebook_dir##*/}"
+            destination="site/catalog/notebooks/${slug}"
+            mkdir -p "$destination"
+            cp -a "${notebook_dir}/." "$destination/"
+          done
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload notebook page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

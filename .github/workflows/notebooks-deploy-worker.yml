@@ -1,0 +1,27 @@
+name: "notebooks: deploy Worker"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - catalog/notebooks/devkit-ai-strata/worker/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: catalog/notebooks/devkit-ai-strata/worker
+          command: deploy
+          wranglerVersion: "4"

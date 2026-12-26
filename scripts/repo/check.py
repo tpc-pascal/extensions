@@ -8,8 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "catalog"
-CATEGORIES = ("skills", "plugins", "mcps", "mods", "commands", "prompts", "providers")
-REQUIRED_CATEGORIES = ("prompts", "skills", "commands", "mcps", "plugins", "providers")
+CATEGORIES = ("skills", "plugins", "mcps", "mods", "commands", "prompts", "providers", "notebooks")
+REQUIRED_CATEGORIES = ("prompts", "skills", "commands", "mcps", "plugins", "providers", "notebooks")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 errors = []
 
@@ -42,6 +42,31 @@ def check_catalog_counts():
     if result.returncode:
         detail = result.stderr.strip() or result.stdout.strip()
         errors.append(detail)
+
+
+def notebook_entry_errors(notebooks, root):
+    found = []
+    if not notebooks.is_dir():
+        return found
+
+    required_files = ("notebook.ipynb", "README.md", "index.html")
+    for entry in sorted(notebooks.iterdir()):
+        if entry.name == ".gitkeep":
+            continue
+        if not entry.is_dir():
+            found.append(
+                f"{entry.relative_to(root).as_posix()}: notebook entries must be directories"
+            )
+            continue
+        for name in required_files:
+            path = entry / name
+            if not path.is_file():
+                found.append(f"{path.relative_to(root).as_posix()}: missing required file")
+    return found
+
+
+def check_notebooks():
+    errors.extend(notebook_entry_errors(CATALOG / "notebooks", ROOT))
 
 
 def check_skills():
@@ -122,6 +147,7 @@ def main():
     check_docs()
     check_categories()
     check_catalog_counts()
+    check_notebooks()
     check_skills()
     check_providers()
     check_links()

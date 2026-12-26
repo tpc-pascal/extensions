@@ -17,6 +17,7 @@ All notable changes to Extensions are documented here. The format follows
   page based on the shared template.
 ### Added
 
+- Deploy the `devkit-ai-strata` notebook page and Kaggle push Worker through GitHub Actions.
 - Add .gitkeep to catalog/notebooks/ so the notebook category exists before its first entry.
 - Add the `Zhipu AI` provider reference in `catalog/providers/zhipu-ai.md`.
 - Add the `xKiro` provider reference in `catalog/providers/xkiro.md`.
