@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "catalog"
 CATEGORIES = ("skills", "plugins", "mcps", "mods", "commands", "prompts")
-REQUIRED_CATEGORIES = ()
+REQUIRED_CATEGORIES = ("prompts",)
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 errors = []
 
