@@ -56,7 +56,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/mcps/"><code>mcps/</code></a></td>
 <td>Model Context Protocol server definitions and integrations</td>
 <td>Register the server and its settings in an MCP-compatible client.</td>
-<td>5</td>
+<td>6</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -64,7 +64,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
 </thead>
 <tbody>
-<tr><td><code>context7</code></td><td><a href="https://github.com/upstash/context7">https://github.com/upstash/context7</a></td><td>Pulls up-to-date, version-specific documentation and code examples straight from the source into coding agents.</td></tr><tr><td><code>firecrawl-mcp-server</code></td><td><a href="https://github.com/firecrawl/firecrawl-mcp-server">https://github.com/firecrawl/firecrawl-mcp-server</a></td><td>Web data MCP server: search, scrape, crawl, map, parse documents, extract structured data, and run agent/monitor tasks.</td></tr><tr><td><code>headroom</code></td><td><a href="https://github.com/headroomlabs-ai/headroom">https://github.com/headroomlabs-ai/headroom</a></td><td>Compresses tool outputs, logs, files, and RAG chunks before they reach the LLM, cutting token usage for coding agents…</td></tr><tr><td><code>playwright-mcp</code></td><td><a href="https://github.com/microsoft/playwright-mcp">https://github.com/microsoft/playwright-mcp</a></td><td>Browser automation through Playwright's accessibility tree: navigates, clicks, types, and inspects pages with…</td></tr><tr><td><code>serena</code></td><td><a href="https://github.com/oraios/serena">https://github.com/oraios/serena</a></td><td>Semantic code retrieval, editing, refactoring, and debugging at the symbol level; an IDE-like MCP toolkit for coding…</td></tr>
+<tr><td><code>context7</code></td><td><a href="https://github.com/upstash/context7">https://github.com/upstash/context7</a></td><td>Pulls up-to-date, version-specific documentation and code examples straight from the source into coding agents.</td></tr><tr><td><code>drawio-mcp</code></td><td><a href="https://github.com/jgraph/drawio-mcp">https://github.com/jgraph/drawio-mcp</a></td><td>Official draw.io MCP server: creates diagrams from draw.io XML, Mermaid, PlantUML, or CSV and opens them in the draw.io…</td></tr><tr><td><code>firecrawl-mcp-server</code></td><td><a href="https://github.com/firecrawl/firecrawl-mcp-server">https://github.com/firecrawl/firecrawl-mcp-server</a></td><td>Web data MCP server: search, scrape, crawl, map, parse documents, extract structured data, and run agent/monitor tasks.</td></tr><tr><td><code>headroom</code></td><td><a href="https://github.com/headroomlabs-ai/headroom">https://github.com/headroomlabs-ai/headroom</a></td><td>Compresses tool outputs, logs, files, and RAG chunks before they reach the LLM, cutting token usage for coding agents…</td></tr><tr><td><code>playwright-mcp</code></td><td><a href="https://github.com/microsoft/playwright-mcp">https://github.com/microsoft/playwright-mcp</a></td><td>Browser automation through Playwright's accessibility tree: navigates, clicks, types, and inspects pages with…</td></tr><tr><td><code>serena</code></td><td><a href="https://github.com/oraios/serena">https://github.com/oraios/serena</a></td><td>Semantic code retrieval, editing, refactoring, and debugging at the symbol level; an IDE-like MCP toolkit for coding…</td></tr>
 </tbody>
 </table>
 </details></td>
