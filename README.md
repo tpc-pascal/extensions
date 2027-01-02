@@ -73,7 +73,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/commands/"><code>commands/</code></a></td>
 <td>Reusable agent commands</td>
 <td>Copy the command file into the host's commands directory.</td>
-<td>2</td>
+<td>3</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -81,7 +81,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>mcp-profile</code></td><td>Switch MCP work groups (groups/core/all/off/show) with mcp-profile</td></tr><tr><td><code>plugin-profile</code></td><td>Switch plugin work groups (groups/core/all/off/show) with plugin-profile</td></tr>
+<tr><td><code>mcp-profile</code></td><td>Switch MCP work groups (groups/core/all/off/show) with mcp-profile</td></tr><tr><td><code>plugin-profile</code></td><td>Switch plugin work groups (groups/core/all/off/show) with plugin-profile</td></tr><tr><td><code>skill-profile</code></td><td>Switch skill work groups (groups/core/all/off/show) with skill-profile</td></tr>
 </tbody>
 </table>
 </details></td>
