@@ -90,7 +90,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/prompts/"><code>prompts/</code></a></td>
 <td>Reusable agent prompts and instructions</td>
 <td>Add the prompt to the host's prompt library or workflow.</td>
-<td>0</td>
+<td>1</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -98,7 +98,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Summary</th></tr>
 </thead>
 <tbody>
-
+<tr><td><code>research-open-source-first</code></td><td>For unfamiliar/complex features, research existing open-source GitHub projects before implementing; compare approaches, architecture, licenses, trade-offs…</td></tr>
 </tbody>
 </table>
 </details></td>
