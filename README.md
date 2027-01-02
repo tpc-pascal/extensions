@@ -124,7 +124,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/notebooks/"><code>notebooks/</code></a></td>
 <td>AI notebook references and setup guides</td>
 <td>Follow the linked upstream notebook instructions in a compatible runtime.</td>
-<td>0</td>
+<td>1</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -132,7 +132,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
 </thead>
 <tbody>
-
+<tr><td><code>das-kaggle</code></td><td><a href="https://github.com/mrbit-dev/document-repo-AI/blob/main/DEVKIT_AI_Strata_Kaggle_T4x2_P100_Cloudflare.ipynb">https://github.com/mrbit-dev/document-repo-AI/blob/main/DEVKIT_AI_Strata_Kaggle_T4x2_P100_Cloudflare.ipynb</a></td><td>Kaggle notebook that installs and runs the Strata local AI engine with Qwen4 or Inkling models on GPU T4 x2 or P100…</td></tr>
 </tbody>
 </table>
 </details></td>
