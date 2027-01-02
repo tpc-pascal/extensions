@@ -13,7 +13,132 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 ## Contents
 
 <!-- BEGIN GENERATED CONTENTS TABLE -->
+<table>
+<thead>
+<tr><th>Category</th><th>Purpose</th><th>Installation</th><th>Entries</th><th>Details</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="catalog/skills/"><code>skills/</code></a></td>
+<td>Reusable workflows and operating guidance</td>
+<td>Copy the skill directory into the host's skills directory; follow its <code>SKILL.md</code> for setup.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
 
+</tbody>
+</table>
+</details></td>
+</tr>
+<tr>
+<td><a href="catalog/plugins/"><code>plugins/</code></a></td>
+<td>Host integrations and plugins</td>
+<td>Install through the host's plugin mechanism; follow the bundle README.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</details></td>
+</tr>
+<tr>
+<td><a href="catalog/mcps/"><code>mcps/</code></a></td>
+<td>Model Context Protocol server definitions and integrations</td>
+<td>Register the server and its settings in an MCP-compatible client.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</details></td>
+</tr>
+<tr>
+<td><a href="catalog/commands/"><code>commands/</code></a></td>
+<td>Reusable agent commands</td>
+<td>Copy the command file into the host's commands directory.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</details></td>
+</tr>
+<tr>
+<td><a href="catalog/prompts/"><code>prompts/</code></a></td>
+<td>Reusable agent prompts and instructions</td>
+<td>Add the prompt to the host's prompt library or workflow.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Name</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</details></td>
+</tr>
+<tr>
+<td><a href="catalog/providers/"><code>providers/</code></a></td>
+<td>AI model provider references, base URLs, tiers, and key links</td>
+<td>Configure the listed base URL in the provider's client and use the linked key source.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Provider</th><th>Base URL</th><th>Tier</th><th>Get key</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</details></td>
+</tr>
+<tr>
+<td><a href="catalog/notebooks/"><code>notebooks/</code></a></td>
+<td>AI notebook references and setup guides</td>
+<td>Follow the linked upstream notebook instructions in a compatible runtime.</td>
+<td>0</td>
+<td><details>
+<summary>#</summary>
+<table>
+<thead>
+<tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</details></td>
+</tr>
+</tbody>
+</table>
 <!-- END GENERATED CONTENTS TABLE -->
 
 ## Validation
