@@ -39,7 +39,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/plugins/"><code>plugins/</code></a></td>
 <td>Host integrations and plugins</td>
 <td>Install through the host's plugin mechanism; follow the bundle README.</td>
-<td>1</td>
+<td>2</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -47,7 +47,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
 </thead>
 <tbody>
-<tr><td><code>rtk</code></td><td><a href="https://github.com/rtk-ai/rtk">https://github.com/rtk-ai/rtk</a></td><td>CLI proxy that reduces LLM token consumption by rewriting common developer commands, with a host plugin and…</td></tr>
+<tr><td><code>graphify</code></td><td><a href="https://github.com/Graphify-Labs/graphify">https://github.com/Graphify-Labs/graphify</a></td><td>Turns codebases, documentation, PDFs, and other files into a queryable knowledge graph with local deterministic AST…</td></tr><tr><td><code>rtk</code></td><td><a href="https://github.com/rtk-ai/rtk">https://github.com/rtk-ai/rtk</a></td><td>CLI proxy that reduces LLM token consumption by rewriting common developer commands, with a host plugin and…</td></tr>
 </tbody>
 </table>
 </details></td>
