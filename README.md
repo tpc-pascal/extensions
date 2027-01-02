@@ -22,7 +22,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/skills/"><code>skills/</code></a></td>
 <td>Reusable workflows and operating guidance</td>
 <td>Copy the skill directory into the host's skills directory; follow its <code>SKILL.md</code> for setup.</td>
-<td>1</td>
+<td>2</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -30,7 +30,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>thesis</code></td><td>Write and publish academic reports/theses as .pdf from sources with any compatible agent client; handles document extraction, media, web research…</td></tr>
+<tr><td><code>project-memory</code></td><td>Keep project context across sessions with one AGENTS.md per project pointing to shared WORKSPACE_STANDARD.md at workspace root; use for new project folders…</td></tr><tr><td><code>thesis</code></td><td>Write and publish academic reports/theses as .pdf from sources with any compatible agent client; handles document extraction, media, web research…</td></tr>
 </tbody>
 </table>
 </details></td>
