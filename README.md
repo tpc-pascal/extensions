@@ -107,7 +107,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/providers/"><code>providers/</code></a></td>
 <td>AI model provider references, base URLs, tiers, and key links</td>
 <td>Configure the listed base URL in the provider's client and use the linked key source.</td>
-<td>6</td>
+<td>7</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -115,7 +115,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Provider</th><th>Base URL</th><th>Tier</th><th>Get key</th></tr>
 </thead>
 <tbody>
-<tr><td>100MilionSeek</td><td><a href="https://100milionseek.top/v1">https://100milionseek.top/v1</a></td><td>Free — 100M tokens — Once</td><td><a href="https://100milionseek.top/?ref=9keksayn">→</a></td></tr><tr><td>Agnes AI</td><td><a href="https://apihub.agnes-ai.com/v1">https://apihub.agnes-ai.com/v1</a></td><td>Free — 20 RPM (text); 1 RPM (video) — Minute</td><td><a href="https://app.agnes-ai.com/referral/BPIX9M">→</a></td></tr><tr><td>AIqou</td><td><a href="https://aiqou.com/v1">https://aiqou.com/v1</a></td><td>Free — $15 per 5 hours; $105 per week — Mixed</td><td><a href="https://aiqou.com/signup?ref=tpcpascal-e92c">→</a></td></tr><tr><td>Alibaba Model Studio</td><td><a href="https://dashscope-intl.aliyuncs.com/compatible-mode/v1">https://dashscope-intl.aliyuncs.com/compatible-mode/v1</a></td><td>Free — 1M tokens per model — Once</td><td><a href="https://www.alibabacloud.com/campaign/benefits?referral_code=A92W2U">→</a></td></tr><tr><td>AnyRouter</td><td><a href="https://anyrouter.dev/api/v1">https://anyrouter.dev/api/v1</a></td><td>Free — 500 requests/day — Daily</td><td><a href="https://anyrouter.dev/sign-up?ref=2VXPCND7">→</a></td></tr><tr><td>Api.Airforce</td><td><a href="https://api.airforce/v1">https://api.airforce/v1</a></td><td>Free — 1 RPM; 1,000 requests/day — Mixed</td><td><a href="https://api.airforce/signup?ref=fPP4J9oJjnjJJyBM">→</a></td></tr>
+<tr><td>100MilionSeek</td><td><a href="https://100milionseek.top/v1">https://100milionseek.top/v1</a></td><td>Free — 100M tokens — Once</td><td><a href="https://100milionseek.top/?ref=9keksayn">→</a></td></tr><tr><td>Agnes AI</td><td><a href="https://apihub.agnes-ai.com/v1">https://apihub.agnes-ai.com/v1</a></td><td>Free — 20 RPM (text); 1 RPM (video) — Minute</td><td><a href="https://app.agnes-ai.com/referral/BPIX9M">→</a></td></tr><tr><td>AIqou</td><td><a href="https://aiqou.com/v1">https://aiqou.com/v1</a></td><td>Free — $15 per 5 hours; $105 per week — Mixed</td><td><a href="https://aiqou.com/signup?ref=tpcpascal-e92c">→</a></td></tr><tr><td>Alibaba Model Studio</td><td><a href="https://dashscope-intl.aliyuncs.com/compatible-mode/v1">https://dashscope-intl.aliyuncs.com/compatible-mode/v1</a></td><td>Free — 1M tokens per model — Once</td><td><a href="https://www.alibabacloud.com/campaign/benefits?referral_code=A92W2U">→</a></td></tr><tr><td>AnyRouter</td><td><a href="https://anyrouter.dev/api/v1">https://anyrouter.dev/api/v1</a></td><td>Free — 500 requests/day — Daily</td><td><a href="https://anyrouter.dev/sign-up?ref=2VXPCND7">→</a></td></tr><tr><td>Api.Airforce</td><td><a href="https://api.airforce/v1">https://api.airforce/v1</a></td><td>Free — 1 RPM; 1,000 requests/day — Mixed</td><td><a href="https://api.airforce/signup?ref=fPP4J9oJjnjJJyBM">→</a></td></tr><tr><td>Apify</td><td><a href="https://api.apify.com/v2">https://api.apify.com/v2</a></td><td>Free — $5 usage credit/month — Monthly</td><td><a href="https://apify.com?fpr=jkx02g">→</a></td></tr>
 </tbody>
 </table>
 </details></td>
