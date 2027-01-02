@@ -1,0 +1,45 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Extensions" width="160"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tpc-pascal/extensions/stargazers"><img src="https://img.shields.io/github/stars/tpc-pascal/extensions?label=Stars" alt="Stars"></a>
+  <a href="https://github.com/tpc-pascal/extensions/actions/workflows/repo-ci.yml"><img src="https://github.com/tpc-pascal/extensions/actions/workflows/repo-ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+</p>
+
+Shared, platform-neutral extensions for AI agents and developer tools.
+
+## Contents
+
+<!-- BEGIN GENERATED CONTENTS TABLE -->
+
+<!-- END GENERATED CONTENTS TABLE -->
+
+## Validation
+
+Run the repository check with Python 3:
+
+```bash
+python3 scripts/repo/check.py
+```
+
+See [docs/VALIDATION.md](docs/VALIDATION.md) for what the check covers and
+additional validation guidance.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, validation steps, and
+selected repository profiles. Participation is covered by the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
+## Security
+
+For security concerns, see [SECURITY.md](SECURITY.md). Do not include
+credentials or personal data in a report.
+
+## License
+
+[MIT](LICENSE) © tpc-pascal.

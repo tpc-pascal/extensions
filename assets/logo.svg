@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" role="img" aria-labelledby="title description">
+  <title id="title">Extensions</title>
+  <desc id="description">Extensions — shared, platform-neutral agent extensions</desc>
+  <rect x="28" y="28" width="168" height="168" rx="48" fill="#05052B" stroke="#1A1A5C" stroke-width="3"/>
+  <g transform="translate(112 112)">
+    <g transform="rotate(-135) translate(8 0)"><rect width="54" height="28" rx="10" fill="#F5F5F5"/></g>
+    <g transform="rotate(135) translate(8 0)"><rect width="54" height="28" rx="10" fill="#F5F5F5"/></g>
+    <g transform="rotate(45) translate(8 0)"><rect width="54" height="28" rx="10" fill="#F5F5F5"/></g>
+    <g transform="rotate(-45) translate(14 0)"><rect width="54" height="28" rx="10" fill="#7878FF"/></g>
+  </g>
+</svg>

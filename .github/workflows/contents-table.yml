@@ -1,0 +1,81 @@
+name: "contents: sync table"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contents-table-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Pascal Automation Agent token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.PASCAL_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.PASCAL_AUTOMATION_PRIVATE_KEY }}
+          owner: tpc-pascal
+          repositories: extensions
+          permission-contents: write
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import CI signing key
+        env:
+          CI_SIGNING_KEY: ${{ secrets.CI_SIGNING_KEY }}
+        run: |
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$CI_SIGNING_KEY" > "$HOME/.ssh/ci_signing"
+          chmod 600 "$HOME/.ssh/ci_signing"
+          git config --global gpg.format ssh
+          git config --global user.signingkey "$HOME/.ssh/ci_signing"
+      - name: Sync Contents table
+        run: |
+          python3 scripts/repo/catalog_counts.py --update
+          if git diff --quiet -- README.md; then
+            echo "README already current."
+            exit 0
+          fi
+          BASE="${{ github.event.before }}"
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="HEAD~1"
+          fi
+          CATS=$(git diff --name-only "$BASE" "$GITHUB_SHA" -- catalog/ | cut -d/ -f2 | sort -u | xargs)
+          if [ "$(echo $CATS | wc -w)" -eq 1 ]; then
+            MSG="ci($CATS): sync All $CATS table"
+            WHAT="Refresh the README Contents table from the \`$CATS\` catalog."
+            EFFECT="The README Contents table reflects the current \`catalog/$CATS/\` entries."
+          else
+            MSG="ci(repo): sync README Contents table"
+            WHAT="Refresh the README Contents table from the changed catalog categories."
+            EFFECT="The README Contents table reflects the current catalog entries."
+          fi
+          git config user.name "tpc-pascal"
+          git config user.email "tpcmemory2005@gmail.com"
+          git add README.md
+          git commit -S --author="pascal-automation-agent[bot] <348848148+pascal-automation-agent[bot]@users.noreply.github.com>" -m "$MSG" \
+            -m "Work done
+          - $WHAT
+
+          Effect
+          - $EFFECT
+
+          Benefits
+          - Keeps the generated README Contents table in sync with the catalog.
+
+          Files changed
+          - README.md"
+          git push origin HEAD:main
