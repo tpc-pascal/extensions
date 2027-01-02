@@ -56,7 +56,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/mcps/"><code>mcps/</code></a></td>
 <td>Model Context Protocol server definitions and integrations</td>
 <td>Register the server and its settings in an MCP-compatible client.</td>
-<td>0</td>
+<td>1</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -64,7 +64,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
 </thead>
 <tbody>
-
+<tr><td><code>headroom</code></td><td><a href="https://github.com/headroomlabs-ai/headroom">https://github.com/headroomlabs-ai/headroom</a></td><td>Compresses tool outputs, logs, files, and RAG chunks before they reach the LLM, cutting token usage for coding agents…</td></tr>
 </tbody>
 </table>
 </details></td>
