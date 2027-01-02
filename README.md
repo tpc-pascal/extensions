@@ -39,7 +39,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/plugins/"><code>plugins/</code></a></td>
 <td>Host integrations and plugins</td>
 <td>Install through the host's plugin mechanism; follow the bundle README.</td>
-<td>4</td>
+<td>5</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -47,7 +47,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Name</th><th>Upstream</th><th>Functionality</th></tr>
 </thead>
 <tbody>
-<tr><td><code>graphify</code></td><td><a href="https://github.com/Graphify-Labs/graphify">https://github.com/Graphify-Labs/graphify</a></td><td>Turns codebases, documentation, PDFs, and other files into a queryable knowledge graph with local deterministic AST…</td></tr><tr><td><code>plannotator</code></td><td><a href="https://github.com/backnotprop/plannotator">https://github.com/backnotprop/plannotator</a></td><td>Plugin review workspace: annotate plans, specs, markdown, and interactive artifacts, review code diffs and PRs, and…</td></tr><tr><td><code>ponytail</code></td><td><a href="https://github.com/DietrichGebert/ponytail">https://github.com/DietrichGebert/ponytail</a></td><td>Makes AI agents act like a lazy senior developer: the smallest complete change that solves the task, skipping code…</td></tr><tr><td><code>rtk</code></td><td><a href="https://github.com/rtk-ai/rtk">https://github.com/rtk-ai/rtk</a></td><td>CLI proxy that reduces LLM token consumption by rewriting common developer commands, with a host plugin and…</td></tr>
+<tr><td><code>graphify</code></td><td><a href="https://github.com/Graphify-Labs/graphify">https://github.com/Graphify-Labs/graphify</a></td><td>Turns codebases, documentation, PDFs, and other files into a queryable knowledge graph with local deterministic AST…</td></tr><tr><td><code>plannotator</code></td><td><a href="https://github.com/backnotprop/plannotator">https://github.com/backnotprop/plannotator</a></td><td>Plugin review workspace: annotate plans, specs, markdown, and interactive artifacts, review code diffs and PRs, and…</td></tr><tr><td><code>ponytail</code></td><td><a href="https://github.com/DietrichGebert/ponytail">https://github.com/DietrichGebert/ponytail</a></td><td>Makes AI agents act like a lazy senior developer: the smallest complete change that solves the task, skipping code…</td></tr><tr><td><code>rtk</code></td><td><a href="https://github.com/rtk-ai/rtk">https://github.com/rtk-ai/rtk</a></td><td>CLI proxy that reduces LLM token consumption by rewriting common developer commands, with a host plugin and…</td></tr><tr><td><code>tinyfish</code></td><td><a href="https://github.com/tinyfish-io/tinyfish-web-agent-integrations">https://github.com/tinyfish-io/tinyfish-web-agent-integrations</a></td><td>Plugin bundling hosted web-agent MCP tools and skills to search the web, extract pages, run authenticated automation…</td></tr>
 </tbody>
 </table>
 </details></td>
