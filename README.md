@@ -107,7 +107,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <td><a href="catalog/providers/"><code>providers/</code></a></td>
 <td>AI model provider references, base URLs, tiers, and key links</td>
 <td>Configure the listed base URL in the provider's client and use the linked key source.</td>
-<td>1</td>
+<td>2</td>
 <td><details>
 <summary>#</summary>
 <table>
@@ -115,7 +115,7 @@ Shared, platform-neutral extensions for AI agents and developer tools.
 <tr><th>Provider</th><th>Base URL</th><th>Tier</th><th>Get key</th></tr>
 </thead>
 <tbody>
-<tr><td>100MilionSeek</td><td><a href="https://100milionseek.top/v1">https://100milionseek.top/v1</a></td><td>Free — 100M tokens — Once</td><td><a href="https://100milionseek.top/?ref=9keksayn">→</a></td></tr>
+<tr><td>100MilionSeek</td><td><a href="https://100milionseek.top/v1">https://100milionseek.top/v1</a></td><td>Free — 100M tokens — Once</td><td><a href="https://100milionseek.top/?ref=9keksayn">→</a></td></tr><tr><td>Agnes AI</td><td><a href="https://apihub.agnes-ai.com/v1">https://apihub.agnes-ai.com/v1</a></td><td>Free — 20 RPM (text); 1 RPM (video) — Minute</td><td><a href="https://app.agnes-ai.com/referral/BPIX9M">→</a></td></tr>
 </tbody>
 </table>
 </details></td>
